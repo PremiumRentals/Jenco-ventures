@@ -93,9 +93,18 @@ header.scrolled{background:rgba(8,7,9,.96)}
 h2{font-family:'Cormorant Garamond','Palatino Linotype',Georgia,serif;font-size:clamp(28px,3.8vw,48px);font-weight:600;color:var(--white);margin:0 0 18px;line-height:1.1;letter-spacing:-.2px}
 
 /* ── HERO ── */
-#home{background:var(--bg) url('https://res.cloudinary.com/dvdzrafcn/image/upload/v1775068788/DSC02291_nqdkv3.webp') center/cover no-repeat;border-bottom:1px solid var(--border);position:relative}
-#home::after{content:'';position:absolute;inset:0;background:linear-gradient(160deg,rgba(8,7,9,.91) 0%,rgba(8,7,9,.76) 50%,rgba(8,7,9,.93) 100%);pointer-events:none}
-.hero-inner{max-width:760px;margin:0 auto;text-align:center;padding:138px 32px 96px;position:relative;z-index:1}
+@keyframes heroZoom{from{transform:scale(1.06)}to{transform:scale(1.0)}}
+#home{background:var(--bg);border-bottom:1px solid var(--border);position:relative;overflow:hidden}
+#home::before{content:'';position:absolute;inset:0;background:url('https://res.cloudinary.com/dvdzrafcn/image/upload/v1775068788/DSC02291_nqdkv3.webp') center/cover no-repeat;animation:heroZoom 14s ease-out both;z-index:0}
+#home::after{content:'';position:absolute;inset:0;background:linear-gradient(160deg,rgba(8,7,9,.91) 0%,rgba(8,7,9,.76) 50%,rgba(8,7,9,.93) 100%);pointer-events:none;z-index:0}
+.hero-inner{max-width:760px;margin:0 auto;text-align:center;padding:148px 32px 100px;position:relative;z-index:1}
+/* ── SCROLL INDICATOR ── */
+.scroll-indicator{position:absolute;bottom:32px;left:50%;transform:translateX(-50%);display:flex;flex-direction:column;align-items:center;gap:10px;z-index:1;cursor:pointer;background:none;border:none}
+.scroll-indicator span{font-size:9px;letter-spacing:3px;text-transform:uppercase;color:var(--g3);font-family:'DM Sans',sans-serif}
+.scroll-line{width:1px;height:36px;background:var(--g3);position:relative;overflow:hidden}
+@keyframes scrollDot{0%{top:-100%;opacity:1}100%{top:100%;opacity:0}}
+.scroll-dot{position:absolute;top:-100%;left:0;right:0;height:40%;background:linear-gradient(to bottom,transparent,var(--gold));animation:scrollDot 2s ease-in infinite}
+@media(max-width:639px){.scroll-indicator{display:none}}
 .hero-badge{display:inline-flex;align-items:center;gap:8px;border:.5px solid var(--border-g);background:rgba(201,168,48,.06);padding:6px 20px;margin-bottom:28px}
 .hero-badge span{font-family:'DM Sans',sans-serif;font-size:9.5px;color:var(--gold);letter-spacing:2.5px;text-transform:uppercase}
 .hero-diamond{width:3px;height:3px;background:var(--gold);transform:rotate(45deg)}
@@ -274,35 +283,17 @@ footer{background:#050408;border-top:1px solid rgba(201,168,48,.2);padding:56px 
 <header>
   <div class="nav-inner">
     <div class="logo">
-      <svg width="33" height="53" viewBox="0 0 110 88" fill="none">
-        <line x1="8" y1="82" x2="102" y2="82" stroke="#C9A830" stroke-width="0.5" opacity="0.6"/>
-        <polyline points="8,46 55,8 102,46" stroke="#C9A830" stroke-width="0.9" fill="none" stroke-linejoin="miter" stroke-linecap="square"/>
-        <line x1="55" y1="8" x2="55" y2="16" stroke="#C9A830" stroke-width="0.5" opacity="0.5"/>
-        <rect x="69" y="17" width="9" height="16" stroke="#C9A830" stroke-width="0.5" fill="none" opacity="0.75"/>
-        <line x1="67" y1="17" x2="80" y2="17" stroke="#C9A830" stroke-width="0.6" opacity="0.8"/>
-        <line x1="8" y1="46" x2="8" y2="82" stroke="#C9A830" stroke-width="0.9"/>
-        <line x1="102" y1="46" x2="102" y2="82" stroke="#C9A830" stroke-width="0.9"/>
-        <line x1="36" y1="82" x2="74" y2="82" stroke="#C9A830" stroke-width="1.3" stroke-linecap="square"/>
-        <line x1="33" y1="79" x2="77" y2="79" stroke="#C9A830" stroke-width="0.4" opacity="0.4"/>
-        <rect x="45" y="57" width="20" height="25" stroke="#C9A830" stroke-width="0.9" fill="none"/>
-        <line x1="45" y1="65" x2="65" y2="65" stroke="#C9A830" stroke-width="0.5" opacity="0.7"/>
-        <rect x="47" y="67" width="7" height="13" stroke="#C9A830" stroke-width="0.5" fill="none" opacity="0.55"/>
-        <rect x="56" y="67" width="7" height="13" stroke="#C9A830" stroke-width="0.5" fill="none" opacity="0.55"/>
-        <line x1="55" y1="57" x2="55" y2="65" stroke="#C9A830" stroke-width="0.5" opacity="0.55"/>
-        <circle cx="54" cy="74" r="1.2" fill="#C9A830" opacity="0.7"/>
-        <rect x="16" y="53" width="18" height="16" stroke="#C9A830" stroke-width="0.9" fill="none"/>
-        <line x1="25" y1="53" x2="25" y2="69" stroke="#C9A830" stroke-width="0.5" opacity="0.6"/>
-        <line x1="16" y1="61" x2="34" y2="61" stroke="#C9A830" stroke-width="0.5" opacity="0.6"/>
-        <line x1="14" y1="69" x2="36" y2="69" stroke="#C9A830" stroke-width="0.6" opacity="0.5"/>
-        <rect x="76" y="53" width="18" height="16" stroke="#C9A830" stroke-width="0.9" fill="none"/>
-        <line x1="85" y1="53" x2="85" y2="69" stroke="#C9A830" stroke-width="0.5" opacity="0.6"/>
-        <line x1="76" y1="61" x2="94" y2="61" stroke="#C9A830" stroke-width="0.5" opacity="0.6"/>
-        <line x1="74" y1="69" x2="96" y2="69" stroke="#C9A830" stroke-width="0.6" opacity="0.5"/>
-        <polygon points="55,22 65,34 45,34" stroke="#C9A830" stroke-width="0.5" fill="none" opacity="0.5"/>
-        <line x1="55" y1="24" x2="55" y2="33" stroke="#C9A830" stroke-width="0.4" opacity="0.35"/>
+      <svg class="logo-mark" width="40" height="48" viewBox="0 0 44 52" fill="none" aria-hidden="true">
+        <line class="lm-top" x1="6" y1="6" x2="18" y2="6" stroke="#C9A830" stroke-width="2" stroke-linecap="square"/>
+        <line class="lm-v" x1="12" y1="6" x2="12" y2="48" stroke="#C9A830" stroke-width="2" stroke-linecap="square"/>
+        <line class="lm-h" x1="12" y1="48" x2="40" y2="48" stroke="#C9A830" stroke-width="2" stroke-linecap="square"/>
+        <polyline class="lm-sq" points="12,38 22,38 22,48" stroke="#C9A830" stroke-width="1" stroke-linecap="square" fill="none" opacity="0.45"/>
       </svg>
       <div class="logo-divider"></div>
-      <div><div class="logo-name">JENCO</div><div class="logo-sub">CONSTRUCTION</div></div>
+      <div>
+        <div class="logo-name"><span class="ll" style="--d:0s">J</span><span class="ll" style="--d:.06s">E</span><span class="ll" style="--d:.12s">N</span><span class="ll" style="--d:.18s">C</span><span class="ll" style="--d:.24s">O</span></div>
+        <div class="logo-sub logo-sub-anim">CONSTRUCTION</div>
+      </div>
     </div>
     <div class="nav-links">
       <button onclick="go('home')">Home</button>
@@ -328,49 +319,26 @@ footer{background:#050408;border-top:1px solid rgba(201,168,48,.2);padding:56px 
 <!-- HERO -->
 <section id="home">
   <div class="hero-inner">
-    <svg width="77" height="62" viewBox="0 0 110 88" fill="none" style="margin:0 auto 28px">
-      <line x1="8" y1="82" x2="102" y2="82" stroke="#C9A830" stroke-width="0.5" opacity="0.6"/>
-      <polyline points="8,46 55,8 102,46" stroke="#C9A830" stroke-width="0.9" fill="none" stroke-linejoin="miter" stroke-linecap="square"/>
-      <line x1="55" y1="8" x2="55" y2="16" stroke="#C9A830" stroke-width="0.5" opacity="0.5"/>
-      <rect x="69" y="17" width="9" height="16" stroke="#C9A830" stroke-width="0.5" fill="none" opacity="0.75"/>
-      <line x1="67" y1="17" x2="80" y2="17" stroke="#C9A830" stroke-width="0.6" opacity="0.8"/>
-      <line x1="8" y1="46" x2="8" y2="82" stroke="#C9A830" stroke-width="0.9"/>
-      <line x1="102" y1="46" x2="102" y2="82" stroke="#C9A830" stroke-width="0.9"/>
-      <line x1="36" y1="82" x2="74" y2="82" stroke="#C9A830" stroke-width="1.3" stroke-linecap="square"/>
-      <line x1="33" y1="79" x2="77" y2="79" stroke="#C9A830" stroke-width="0.4" opacity="0.4"/>
-      <rect x="45" y="57" width="20" height="25" stroke="#C9A830" stroke-width="0.9" fill="none"/>
-      <line x1="45" y1="65" x2="65" y2="65" stroke="#C9A830" stroke-width="0.5" opacity="0.7"/>
-      <rect x="47" y="67" width="7" height="13" stroke="#C9A830" stroke-width="0.5" fill="none" opacity="0.55"/>
-      <rect x="56" y="67" width="7" height="13" stroke="#C9A830" stroke-width="0.5" fill="none" opacity="0.55"/>
-      <line x1="55" y1="57" x2="55" y2="65" stroke="#C9A830" stroke-width="0.5" opacity="0.55"/>
-      <circle cx="54" cy="74" r="1.2" fill="#C9A830" opacity="0.7"/>
-      <rect x="16" y="53" width="18" height="16" stroke="#C9A830" stroke-width="0.9" fill="none"/>
-      <line x1="25" y1="53" x2="25" y2="69" stroke="#C9A830" stroke-width="0.5" opacity="0.6"/>
-      <line x1="16" y1="61" x2="34" y2="61" stroke="#C9A830" stroke-width="0.5" opacity="0.6"/>
-      <line x1="14" y1="69" x2="36" y2="69" stroke="#C9A830" stroke-width="0.6" opacity="0.5"/>
-      <rect x="76" y="53" width="18" height="16" stroke="#C9A830" stroke-width="0.9" fill="none"/>
-      <line x1="85" y1="53" x2="85" y2="69" stroke="#C9A830" stroke-width="0.5" opacity="0.6"/>
-      <line x1="76" y1="61" x2="94" y2="61" stroke="#C9A830" stroke-width="0.5" opacity="0.6"/>
-      <line x1="74" y1="69" x2="96" y2="69" stroke="#C9A830" stroke-width="0.6" opacity="0.5"/>
-      <polygon points="55,22 65,34 45,34" stroke="#C9A830" stroke-width="0.5" fill="none" opacity="0.5"/>
-      <line x1="55" y1="24" x2="55" y2="33" stroke="#C9A830" stroke-width="0.4" opacity="0.35"/>
-    </svg>
     <div class="hero-badge"><div class="hero-diamond"></div><span>Licensed &amp; Insured General Contractor</span><div class="hero-diamond"></div></div>
-    <h1>Reliable Solutions</h1>
+    <h1>Reliable<br><em>Solutions.</em></h1>
     <div class="hero-rule"></div>
     <p class="hero-sub">Nationwide Property Repair, Maintenance and Full Renovations for Short-Term Rentals</p>
-    <p class="hero-loc">Coordinated from Meridian, Idaho — Servicing the U.S. including Hawaii &amp; Virgin Islands</p>
+    <p class="hero-loc">Coordinated from Meridian, Idaho — Servicing all 50 States, Hawaii &amp; U.S. Virgin Islands</p>
     <div class="hero-btns">
       <button class="btn-gold" onclick="go('contact')">Get a Free Quote</button>
-      <button class="btn-gold outline" onclick="go('services')">Our Services</button>
+      <button class="btn-ghost" onclick="go('services')">View Services</button>
     </div>
     <div class="stats">
-      <div class="stat"><div class="stat-n">500+</div><div class="stat-l">Properties Served</div></div>
-      <div class="stat"><div class="stat-n">All 50</div><div class="stat-l">States Covered</div></div>
-      <div class="stat"><div class="stat-n">24/7</div><div class="stat-l">Emergency</div></div>
-      <div class="stat"><div class="stat-n">100%</div><div class="stat-l">Licensed</div></div>
+      <div class="stat"><div class="stat-n" id="sn-props">500+</div><div class="stat-l">Properties Served</div></div>
+      <div class="stat"><div class="stat-n" id="sn-states">All 50</div><div class="stat-l">States Covered</div></div>
+      <div class="stat"><div class="stat-n" id="sn-hours">24/7</div><div class="stat-l">Emergency</div></div>
+      <div class="stat"><div class="stat-n" id="sn-licensed">100%</div><div class="stat-l">Licensed</div></div>
     </div>
   </div>
+  <button class="scroll-indicator" onclick="go('services')" aria-label="Scroll to services">
+    <div class="scroll-line"><div class="scroll-dot"></div></div>
+    <span>Scroll</span>
+  </button>
 </section>
 
 <!-- SERVICES -->
@@ -542,7 +510,12 @@ footer{background:#050408;border-top:1px solid rgba(201,168,48,.2);padding:56px 
     <div class="footer-grid">
       <div class="footer-brand">
         <div class="logo">
-          <svg width="28" height="45" viewBox="0 0 110 88" fill="none"><line x1="8" y1="82" x2="102" y2="82" stroke="#C9A830" stroke-width="0.5" opacity="0.6"/><polyline points="8,46 55,8 102,46" stroke="#C9A830" stroke-width="0.9" fill="none"/><line x1="8" y1="46" x2="8" y2="82" stroke="#C9A830" stroke-width="0.9"/><line x1="102" y1="46" x2="102" y2="82" stroke="#C9A830" stroke-width="0.9"/><rect x="45" y="57" width="20" height="25" stroke="#C9A830" stroke-width="0.9" fill="none"/><rect x="16" y="53" width="18" height="16" stroke="#C9A830" stroke-width="0.9" fill="none"/><rect x="76" y="53" width="18" height="16" stroke="#C9A830" stroke-width="0.9" fill="none"/></svg>
+          <svg width="34" height="40" viewBox="0 0 44 52" fill="none" aria-hidden="true">
+            <line x1="6" y1="6" x2="18" y2="6" stroke="#C9A830" stroke-width="2" stroke-linecap="square"/>
+            <line x1="12" y1="6" x2="12" y2="48" stroke="#C9A830" stroke-width="2" stroke-linecap="square"/>
+            <line x1="12" y1="48" x2="40" y2="48" stroke="#C9A830" stroke-width="2" stroke-linecap="square"/>
+            <polyline points="12,38 22,38 22,48" stroke="#C9A830" stroke-width="1" stroke-linecap="square" fill="none" opacity="0.45"/>
+          </svg>
           <div class="logo-divider"></div>
           <div><div class="logo-name">JENCO</div><div class="logo-sub">CONSTRUCTION</div></div>
         </div>
