@@ -14,168 +14,294 @@
 <meta name="twitter:description" content="Nationwide property repair, maintenance and full renovations for short-term rentals. Licensed & insured general contractor based in Meridian, Idaho."/>
 <meta name="twitter:image" content="https://res.cloudinary.com/dvdzrafcn/image/upload/v1775068788/DSC02291_nqdkv3.webp"/>
 <meta name="description" content="Jenco Construction — Nationwide Property Repair, Maintenance and Full Renovations for Short-Term Rentals. Licensed & Insured General Contractor based in Meridian, Idaho."/>
-<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'><rect width='64' height='64' fill='%23F7F3EC' rx='8'/><path d='M32 6 L56 26 L50 26 L50 54 L14 54 L14 26 L8 26 Z' fill='%23C9A830'/><rect x='24' y='36' width='16' height='18' rx='8' fill='%23F7F3EC'/><rect x='15' y='31' width='10' height='10' rx='1' fill='%23F7F3EC'/><rect x='39' y='31' width='10' height='10' rx='1' fill='%23F7F3EC'/><line x1='10' y1='56' x2='54' y2='56' stroke='%23C9A830' stroke-width='2'/></svg>"/>
+<link rel="canonical" href="https://jencoventures.com"/>
+<link rel="preconnect" href="https://res.cloudinary.com"/>
+<link rel="preconnect" href="https://fonts.googleapis.com"/>
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin/>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,600;0,700;1,400&family=DM+Sans:opsz,wght@9..40,300;9..40,400;9..40,500;9..40,600&display=swap" rel="stylesheet"/>
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'><rect width='64' height='64' fill='%23080709' rx='8'/><line x1='20' y1='12' x2='20' y2='50' stroke='%23C9A830' stroke-width='3' stroke-linecap='square'/><line x1='20' y1='50' x2='48' y2='50' stroke='%23C9A830' stroke-width='3' stroke-linecap='square'/><line x1='20' y1='40' x2='30' y2='40' stroke='%23C9A830' stroke-width='1.5' stroke-linecap='square' opacity='.5'/><line x1='30' y1='40' x2='30' y2='50' stroke='%23C9A830' stroke-width='1.5' stroke-linecap='square' opacity='.5'/></svg>"/>
 <title>Jenco Construction — Reliable STR Property Solutions</title>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"GeneralContractor","name":"Jenco Construction","alternateName":"Jenco Ventures LLC","description":"Nationwide property repair, maintenance and full renovations for short-term rentals.","telephone":"+12082037460","email":"kjensen@jencoventures.com","address":{"@type":"PostalAddress","streetAddress":"3140 W Belltower Dr. Suite 100","addressLocality":"Meridian","addressRegion":"ID","postalCode":"83646","addressCountry":"US"},"url":"https://jencoventures.com","areaServed":{"@type":"Country","name":"United States"}}</script>
 <style>
+/* ── VARIABLES ── */
+:root{
+  --bg:#080709;--bg-2:#0D0C10;--bg-3:#111016;
+  --card:rgba(255,255,255,.028);--border:rgba(255,255,255,.065);--border-g:rgba(201,168,48,.25);
+  --gold:#C9A830;--gold-dim:rgba(201,168,48,.12);
+  --white:#F0EDE7;--g1:rgba(240,237,231,.65);--g2:rgba(240,237,231,.38);--g3:rgba(240,237,231,.16);
+}
+
+/* ── BASE ── */
 *{box-sizing:border-box;margin:0;padding:0}
 html{scroll-behavior:smooth}
-body{font-family:'Segoe UI',Arial,sans-serif;background:#F7F3EC;color:#1F1C17}
+body{font-family:'DM Sans','Segoe UI',Arial,sans-serif;background:var(--bg);color:var(--white)}
 img{display:block;max-width:100%}
 button{font-family:inherit;cursor:pointer}
 input,select,textarea{font-family:inherit}
+a{text-decoration:none;color:inherit}
 
-/* NAV */
-header{position:sticky;top:0;z-index:999;background:#F7F3EC;border-bottom:1px solid #DDD6CB}
-.nav-inner{max-width:1200px;margin:0 auto;padding:0 32px;display:flex;align-items:center;justify-content:space-between;height:70px}
-.nav-links button{background:none;border:none;color:#5C5448;font-size:11px;cursor:pointer;padding:8px 12px;letter-spacing:1.5px}
-.nav-links button:hover{color:#1F1C17}
-.nav-divider{width:.5px;height:16px;background:#DDD6CB;margin:0 6px;display:inline-block;vertical-align:middle}
-.mobile-menu{display:none;flex-direction:column;padding:16px 20px;background:#F7F3EC;border-top:1px solid #DDD6CB}
+/* ── NAV ── */
+header{position:fixed;top:0;left:0;right:0;z-index:999;background:rgba(8,7,9,.55);backdrop-filter:blur(18px);-webkit-backdrop-filter:blur(18px);border-bottom:1px solid rgba(255,255,255,.055);transition:background .3s}
+header.scrolled{background:rgba(8,7,9,.96)}
+.nav-inner{max-width:1240px;margin:0 auto;padding:0 40px;display:flex;align-items:center;justify-content:space-between;height:70px}
+.nav-links button{background:none;border:none;color:var(--g1);font-size:11px;cursor:pointer;padding:8px 13px;letter-spacing:1.5px;transition:color .2s}
+.nav-links button:hover{color:var(--white)}
+.nav-divider{width:.5px;height:16px;background:rgba(255,255,255,.12);margin:0 6px;display:inline-block;vertical-align:middle}
+.mobile-menu{display:none;flex-direction:column;padding:16px 24px;background:rgba(8,7,9,.97);border-top:1px solid rgba(255,255,255,.06)}
 .mobile-menu.open{display:flex}
-.mobile-menu button{background:none;border:none;font-size:14px;color:#1F1C17;cursor:pointer;padding:12px 0;text-align:left;border-bottom:1px solid #DDD6CB;letter-spacing:1px}
+.mobile-menu button{background:none;border:none;font-size:13px;color:var(--g1);cursor:pointer;padding:14px 0;text-align:left;border-bottom:1px solid rgba(255,255,255,.05);letter-spacing:1px;transition:color .2s}
+.mobile-menu button:hover{color:var(--white)}
 .hamburger{background:none;border:none;cursor:pointer;padding:8px;display:none;flex-direction:column;gap:5px}
-.hamburger span{display:block;width:22px;height:1.5px;background:#1F1C17}
+.hamburger span{display:block;width:22px;height:1.5px;background:var(--white)}
 
-/* BUTTONS */
-.btn-gold{background:#C9A830;border:1.5px solid #C9A830;color:#1F1C17;font-size:11px;font-weight:600;cursor:pointer;padding:12px 28px;letter-spacing:1.5px;transition:opacity .2s}
+/* ── BUTTONS ── */
+.btn-gold{background:var(--gold);border:none;color:#08070A;font-family:'DM Sans',sans-serif;font-size:11px;font-weight:600;padding:13px 32px;letter-spacing:2px;text-transform:uppercase;cursor:pointer;transition:opacity .2s}
 .btn-gold:hover{opacity:.85}
-.btn-gold.outline{background:transparent;color:#C9A830}
-.btn-gold.sm{padding:8px 20px}
+.btn-gold.outline{background:transparent;color:var(--gold);border:1px solid var(--gold)}
+.btn-gold.sm{padding:9px 22px;font-size:10px}
 .btn-gold.full{width:100%}
-.btn-gold:disabled{opacity:.6;cursor:default}
+.btn-gold:disabled{opacity:.45;cursor:default}
+.btn-ghost{background:transparent;border:.5px solid rgba(240,237,231,.2);color:var(--white);font-family:'DM Sans',sans-serif;font-size:11px;font-weight:400;padding:13px 32px;letter-spacing:2px;text-transform:uppercase;cursor:pointer;transition:border-color .2s,color .2s}
+.btn-ghost:hover{border-color:var(--gold);color:var(--gold)}
 
-/* LOGO */
-.logo{display:flex;align-items:center;gap:13px}
-.logo-divider{width:.5px;height:40px;background:rgba(201,168,48,.25)}
-.logo-name{font-family:'Palatino Linotype','Book Antiqua',Palatino,Georgia,serif;font-size:20px;font-weight:700;letter-spacing:6px;color:#C9A830;line-height:1}
-.logo-sub{font-family:Georgia,serif;font-size:8px;letter-spacing:4px;color:#C9A830;opacity:.75;line-height:1;margin-top:3px}
+/* ── LOGO ── */
+.logo{display:flex;align-items:center;gap:14px}
+.logo-divider{width:.5px;height:36px;background:rgba(201,168,48,.2)}
+.logo-name{font-family:'DM Sans',sans-serif;font-size:16px;font-weight:600;letter-spacing:5px;color:var(--white);line-height:1}
+.logo-sub{font-family:'DM Sans',sans-serif;font-size:7px;letter-spacing:3.5px;color:var(--gold);opacity:.8;line-height:1;margin-top:3px}
 
-/* SECTION LABEL */
-.sec-label{display:flex;align-items:center;gap:10px;margin-bottom:10px}
+/* ── LOGO MARK ANIMATION ── */
+@keyframes dashIn{to{stroke-dashoffset:0}}
+@keyframes letterUp{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:translateY(0)}}
+@keyframes fadeInAnim{from{opacity:0}to{opacity:1}}
+.lm-top{stroke-dasharray:12;stroke-dashoffset:12;animation:dashIn .3s cubic-bezier(.16,1,.3,1) .1s both}
+.lm-v{stroke-dasharray:42;stroke-dashoffset:42;animation:dashIn .55s cubic-bezier(.16,1,.3,1) .35s both}
+.lm-h{stroke-dasharray:28;stroke-dashoffset:28;animation:dashIn .4s cubic-bezier(.16,1,.3,1) .82s both}
+.lm-sq{stroke-dasharray:20;stroke-dashoffset:20;animation:dashIn .3s cubic-bezier(.16,1,.3,1) 1.15s both}
+.ll{display:inline-block;animation:letterUp .4s cubic-bezier(.16,1,.3,1) calc(.85s + var(--d)) both}
+.logo-sub-anim{animation:fadeInAnim .4s ease 1.35s both}
+@media(prefers-reduced-motion:reduce){
+  .lm-top,.lm-v,.lm-h,.lm-sq{animation:none;stroke-dashoffset:0}
+  .ll,.logo-sub-anim{animation:none;opacity:1;transform:none}
+}
+
+/* ── SECTION LABEL ── */
+.sec-label{display:flex;align-items:center;gap:12px;margin-bottom:14px}
 .sec-label.center{justify-content:center}
-.sec-label-line{width:20px;height:1px;background:#C9A830;opacity:.5}
-.sec-label span{font-family:Georgia,serif;font-size:10px;letter-spacing:2.5px;color:#C9A830;font-style:italic}
-h2{font-family:'Palatino Linotype','Book Antiqua',Palatino,Georgia,serif;font-size:34px;font-weight:700;color:#1F1C17;margin:0 0 18px;line-height:1.15;letter-spacing:-.3px}
+.sec-label-line{width:22px;height:.5px;background:var(--gold);opacity:.6}
+.sec-label span{font-family:'DM Sans',sans-serif;font-size:10px;letter-spacing:3px;color:var(--gold);text-transform:uppercase}
+h2{font-family:'Cormorant Garamond','Palatino Linotype',Georgia,serif;font-size:clamp(28px,3.8vw,48px);font-weight:600;color:var(--white);margin:0 0 18px;line-height:1.1;letter-spacing:-.2px}
 
-/* HERO */
-#home{background:#EFEBE2;border-bottom:1px solid #DDD6CB}
-.hero-inner{max-width:720px;margin:0 auto;text-align:center;padding:88px 32px 72px}
-.hero-badge{display:inline-flex;align-items:center;gap:8px;border:.5px solid rgba(201,168,48,.25);background:#F7F3EC;padding:5px 18px;margin-bottom:24px}
-.hero-badge span{font-family:Georgia,serif;font-size:9.5px;color:#C9A830;letter-spacing:2.5px;font-style:italic}
-.hero-diamond{width:3px;height:3px;background:#C9A830;transform:rotate(45deg)}
-h1{font-family:'Palatino Linotype','Book Antiqua',Palatino,Georgia,serif;font-size:52px;font-weight:700;line-height:1.1;margin:0 0 16px;color:#1F1C17;letter-spacing:-.5px}
-.hero-rule{width:48px;height:1.5px;background:#C9A830;margin:0 auto 20px;opacity:.6}
-.hero-sub{font-size:17px;color:#5C5448;margin:0 0 8px;line-height:1.65;font-family:Georgia,serif;font-style:italic}
-.hero-loc{font-size:11px;color:#9A8F82;margin:0 0 40px;letter-spacing:1px}
-.hero-btns{display:flex;gap:12px;justify-content:center;flex-wrap:wrap}
-.stats{display:flex;justify-content:center;flex-wrap:wrap;margin-top:52px;padding-top:32px;border-top:1px solid #DDD6CB}
-.stat{text-align:center;padding:0 28px;border-right:1px solid #DDD6CB}
+/* ── HERO ── */
+@keyframes heroZoom{from{transform:scale(1.06)}to{transform:scale(1.0)}}
+#home{background:var(--bg);border-bottom:1px solid var(--border);position:relative;overflow:hidden}
+#home::before{content:'';position:absolute;inset:0;background:url('https://res.cloudinary.com/dvdzrafcn/image/upload/v1775068788/DSC02291_nqdkv3.webp') center/cover no-repeat;animation:heroZoom 14s ease-out both;z-index:0}
+#home::after{content:'';position:absolute;inset:0;background:linear-gradient(160deg,rgba(8,7,9,.91) 0%,rgba(8,7,9,.76) 50%,rgba(8,7,9,.93) 100%);pointer-events:none;z-index:0}
+.hero-inner{max-width:760px;margin:0 auto;text-align:center;padding:148px 32px 100px;position:relative;z-index:1}
+/* ── SCROLL INDICATOR ── */
+.scroll-indicator{position:absolute;bottom:32px;left:50%;transform:translateX(-50%);display:flex;flex-direction:column;align-items:center;gap:10px;z-index:1;cursor:pointer;background:none;border:none}
+.scroll-indicator span{font-size:9px;letter-spacing:3px;text-transform:uppercase;color:var(--g3);font-family:'DM Sans',sans-serif}
+.scroll-line{width:1px;height:36px;background:var(--g3);position:relative;overflow:hidden}
+@keyframes scrollDot{0%{top:-100%;opacity:1}100%{top:100%;opacity:0}}
+.scroll-dot{position:absolute;top:-100%;left:0;right:0;height:40%;background:linear-gradient(to bottom,transparent,var(--gold));animation:scrollDot 2s ease-in infinite}
+@media(max-width:639px){.scroll-indicator{display:none}}
+.hero-badge{display:inline-flex;align-items:center;gap:8px;border:.5px solid var(--border-g);background:rgba(201,168,48,.06);padding:6px 20px;margin-bottom:28px}
+.hero-badge span{font-family:'DM Sans',sans-serif;font-size:9.5px;color:var(--gold);letter-spacing:2.5px;text-transform:uppercase}
+.hero-diamond{width:3px;height:3px;background:var(--gold);transform:rotate(45deg)}
+h1{font-family:'Cormorant Garamond','Palatino Linotype',Georgia,serif;font-size:clamp(52px,9vw,108px);font-weight:600;line-height:1.0;margin:0 0 22px;color:var(--white);letter-spacing:-1px}
+h1 em{color:var(--gold);font-style:italic}
+.hero-rule{width:48px;height:1.5px;background:var(--gold);margin:0 auto 24px;opacity:.7}
+.hero-sub{font-size:17px;color:var(--g1);margin:0 0 10px;line-height:1.65;font-family:'Cormorant Garamond',Georgia,serif;font-style:italic}
+.hero-loc{font-size:11px;color:var(--g2);margin:0 0 44px;letter-spacing:1px}
+.hero-btns{display:flex;gap:14px;justify-content:center;flex-wrap:wrap}
+.stats{display:flex;justify-content:center;flex-wrap:wrap;margin-top:56px;padding-top:36px;border-top:1px solid rgba(255,255,255,.07);position:relative;z-index:1}
+.stat{text-align:center;padding:0 28px;border-right:1px solid rgba(255,255,255,.07)}
 .stat:last-child{border-right:none}
-.stat-n{font-family:'Palatino Linotype',Georgia,serif;font-size:22px;font-weight:700;color:#C9A830}
-.stat-l{font-size:9px;color:#9A8F82;letter-spacing:1.5px;margin-top:4px}
+.stat-n{font-family:'Cormorant Garamond',Georgia,serif;font-size:24px;font-weight:700;color:var(--gold)}
+.stat-l{font-size:9px;color:var(--g2);letter-spacing:1.5px;margin-top:4px;text-transform:uppercase}
 
-/* SERVICES */
-#services{background:#F7F3EC;padding:80px 32px;border-bottom:1px solid #DDD6CB}
-.services-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:1px;background:#DDD6CB}
-.service-card{background:#F7F3EC;padding:24px 22px}
-.service-bar{width:3px;height:18px;background:#C9A830;margin-bottom:12px;opacity:.7}
-.service-card h3{font-family:'Palatino Linotype',Georgia,serif;font-size:15px;font-weight:700;color:#1F1C17;margin:0 0 8px}
-.service-card p{color:#5C5448;font-size:13px;line-height:1.8;margin:0 0 14px}
-.service-link{background:none;border:none;color:#C9A830;font-size:10px;cursor:pointer;padding:0;letter-spacing:1.5px;font-family:Georgia,serif;font-style:italic}
+/* ── SERVICES ── */
+#services{background:var(--bg-2);padding:96px 32px;border-bottom:1px solid var(--border)}
+.services-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:1px;background:var(--border)}
+.service-card{background:var(--bg-2);padding:28px 24px;position:relative;overflow:hidden;transition:background .3s}
+.service-card::before{content:'';position:absolute;top:0;left:0;right:0;height:1.5px;background:var(--gold);transform:scaleX(0);transform-origin:left;transition:transform .4s cubic-bezier(.16,1,.3,1)}
+.service-card:hover::before{transform:scaleX(1)}
+.service-card:hover{background:rgba(255,255,255,.032)}
+.service-bar{width:3px;height:18px;background:var(--gold);margin-bottom:14px;opacity:.55}
+.service-card h3{font-family:'Cormorant Garamond',Georgia,serif;font-size:17px;font-weight:600;color:var(--white);margin:0 0 10px}
+.service-card p{color:var(--g1);font-size:13px;line-height:1.8;margin:0 0 16px}
+.service-link{background:none;border:none;color:rgba(201,168,48,.65);font-size:10px;cursor:pointer;padding:0;letter-spacing:2px;text-transform:uppercase;font-family:'DM Sans',sans-serif;transition:color .2s}
+.service-link:hover{color:var(--gold)}
 
-/* WHY */
-#why{background:#EFEBE2;padding:80px 32px;border-bottom:1px solid #DDD6CB}
-.why-flex{display:flex;gap:72px;flex-wrap:wrap;align-items:flex-start;max-width:1100px;margin:0 auto}
-.why-grid{display:grid;grid-template-columns:1fr 1fr;gap:16px;flex:1;min-width:260px}
-.why-card{padding:20px 0;border-top:1.5px solid #C9A830}
-.why-card h4{font-size:13px;font-weight:600;color:#1F1C17;margin-bottom:8px}
-.why-card p{font-size:12px;color:#5C5448;line-height:1.75}
+/* ── WHY ── */
+#why{background:var(--bg);padding:96px 32px;border-bottom:1px solid var(--border)}
+.why-flex{display:flex;gap:72px;flex-wrap:wrap;align-items:flex-start;max-width:1240px;margin:0 auto}
+.why-grid{display:grid;grid-template-columns:1fr 1fr;gap:1px;flex:1;min-width:260px;background:var(--border)}
+.why-card{padding:24px;border-top:1.5px solid rgba(201,168,48,.3);background:var(--bg);transition:background .25s,border-top-color .25s}
+.why-card:hover{background:rgba(255,255,255,.02);border-top-color:var(--gold)}
+.why-card h4{font-size:13px;font-weight:500;color:var(--white);margin-bottom:8px;letter-spacing:.2px}
+.why-card p{font-size:12px;color:var(--g1);line-height:1.8}
 
-/* ABOUT */
-#about{background:#F7F3EC;padding:80px 32px;border-bottom:1px solid #DDD6CB}
-.about-flex{display:flex;gap:72px;align-items:flex-start;flex-wrap:wrap;max-width:1100px;margin:0 auto}
+/* ── ABOUT ── */
+#about{background:var(--bg-2);padding:96px 32px;border-bottom:1px solid var(--border)}
+.about-flex{display:flex;gap:72px;align-items:flex-start;flex-wrap:wrap;max-width:1240px;margin:0 auto}
 .about-left{flex:1;min-width:240px;display:flex;flex-direction:column;gap:8px}
-.office-photo{position:relative;height:220px;background:#E4DCCE;overflow:hidden;border:1px solid #DDD6CB}
+.office-photo{position:relative;height:220px;background:var(--bg-3);overflow:hidden;border:1px solid var(--border)}
 .office-photo img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
-.office-caption{position:absolute;bottom:0;left:0;right:0;padding:10px 14px;background:linear-gradient(transparent,rgba(20,15,5,.55))}
-.office-caption h5{font-size:10px;color:#fff;font-weight:600}
-.office-caption p{font-size:9px;color:rgba(255,255,255,.6);letter-spacing:1px;margin-top:1px}
-.contact-card{background:#EFEBE2;padding:32px;border:1px solid #DDD6CB}
-.contact-divider{width:100%;height:.5px;background:#DDD6CB;margin:0 0 20px}
+.office-caption{position:absolute;bottom:0;left:0;right:0;padding:10px 14px;background:linear-gradient(transparent,rgba(5,4,8,.75))}
+.office-caption h5{font-size:10px;color:var(--white);font-weight:600}
+.office-caption p{font-size:9px;color:var(--g2);letter-spacing:1px;margin-top:1px}
+.contact-card{background:var(--bg-3);padding:28px;border:1px solid var(--border)}
+.contact-divider{width:100%;height:.5px;background:var(--border);margin:0 0 20px}
 .contact-item{margin-bottom:14px}
-.contact-lbl{font-size:9px;letter-spacing:2px;color:#C9A830;margin-bottom:3px;font-family:Georgia,serif;font-style:italic}
-.contact-val{font-size:12px;color:#5C5448;line-height:1.6;white-space:pre-line}
-.emergency-box{margin-top:16px;padding:12px;border:.5px solid rgba(201,168,48,.25);text-align:center;background:rgba(201,168,48,.07)}
-.emergency-box p{font-size:10px;font-family:Georgia,serif;font-style:italic;color:#C9A830;letter-spacing:1px}
-.emergency-box span{font-size:10px;color:#9A8F82;display:block;margin-top:2px}
+.contact-lbl{font-size:9px;letter-spacing:2px;color:var(--gold);margin-bottom:3px;font-family:'DM Sans',sans-serif;text-transform:uppercase;opacity:.8}
+.contact-val{font-size:12px;color:var(--g1);line-height:1.6;white-space:pre-line}
+.contact-val a{color:var(--g1);transition:color .2s}
+.contact-val a:hover{color:var(--gold)}
+.emergency-box{margin-top:16px;padding:12px;border:.5px solid var(--border-g);text-align:center;background:rgba(201,168,48,.05)}
+.emergency-box p{font-size:10px;font-family:'DM Sans',sans-serif;color:var(--gold);letter-spacing:1px;text-transform:uppercase}
+.emergency-box span{font-size:10px;color:var(--g2);display:block;margin-top:2px}
 .about-right{flex:2;min-width:260px}
-.about-right p{color:#5C5448;line-height:1.9;font-size:14px;margin-bottom:14px}
+.about-right p{color:var(--g1);line-height:1.9;font-size:14px;margin-bottom:14px}
 .tags{display:flex;gap:8px;flex-wrap:wrap;margin-top:24px}
-.tag{font-size:10px;padding:7px 14px;letter-spacing:1.5px;border:1px solid #C9A830}
-.tag.filled{background:#C9A830;color:#1F1C17}
-.tag.outline{background:transparent;color:#C9A830}
+.tag{font-size:10px;padding:7px 16px;letter-spacing:1.5px;border:1px solid rgba(201,168,48,.4);font-family:'DM Sans',sans-serif;text-transform:uppercase}
+.tag.filled{background:var(--gold);color:#08070A;border-color:var(--gold)}
+.tag.outline{background:transparent;color:var(--gold)}
 
-/* PORTFOLIO */
-#portfolio{background:#EFEBE2;padding:80px 32px;border-bottom:1px solid #DDD6CB}
-.portfolio-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
-.photo-slot{position:relative;overflow:hidden;background:#E4DCCE;height:240px}
-.photo-slot img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+/* ── PORTFOLIO ── */
+#portfolio{background:var(--bg);padding:96px 32px;border-bottom:1px solid var(--border)}
+.portfolio-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:3px}
+.photo-slot{position:relative;overflow:hidden;background:var(--bg-3);height:240px;cursor:pointer}
+.photo-slot img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transition:transform .5s cubic-bezier(.16,1,.3,1)}
+.photo-slot:hover img{transform:scale(1.06)}
+.photo-slot::after{content:'';position:absolute;inset:0;background:rgba(201,168,48,0);transition:background .3s;pointer-events:none}
+.photo-slot:hover::after{background:rgba(201,168,48,.1)}
 
-/* BLOG */
-#blog{background:#F7F3EC;padding:80px 32px;border-bottom:1px solid #DDD6CB}
-.blog-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-top:36px}
-.blog-card{background:#EFEBE2;border:1px solid #DDD6CB;padding:28px}
-.blog-meta{display:flex;gap:8px;align-items:center;margin-bottom:12px;flex-wrap:wrap}
-.blog-cat{font-size:9px;color:#C9A830;letter-spacing:1.5px;border:.5px solid rgba(201,168,48,.25);padding:3px 8px;font-family:Georgia,serif;font-style:italic}
-.blog-date{font-size:10px;color:#9A8F82}
-.blog-card h3{font-family:'Palatino Linotype',Georgia,serif;font-size:15px;font-weight:700;color:#1F1C17;margin:0 0 10px;line-height:1.45}
-.blog-card p{color:#5C5448;font-size:13px;line-height:1.8;margin:0 0 16px}
-.blog-link{background:none;border:none;color:#C9A830;font-size:10px;cursor:pointer;padding:0;letter-spacing:1.5px;font-family:Georgia,serif;font-style:italic}
+/* ── BLOG ── */
+#blog{background:var(--bg-2);padding:96px 32px;border-bottom:1px solid var(--border)}
+.blog-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:1px;background:var(--border);margin-top:40px}
+.blog-card{background:var(--bg-2);padding:32px 28px;position:relative;overflow:hidden;transition:background .3s}
+.blog-card::before{content:'';position:absolute;top:0;left:0;right:0;height:1.5px;background:var(--gold);transform:scaleX(0);transform-origin:left;transition:transform .4s cubic-bezier(.16,1,.3,1)}
+.blog-card:hover::before{transform:scaleX(1)}
+.blog-card:hover{background:rgba(255,255,255,.025)}
+.blog-meta{display:flex;gap:8px;align-items:center;margin-bottom:14px;flex-wrap:wrap}
+.blog-cat{font-size:9px;color:var(--gold);letter-spacing:2px;border:.5px solid var(--border-g);padding:3px 9px;font-family:'DM Sans',sans-serif;text-transform:uppercase}
+.blog-date{font-size:10px;color:var(--g2)}
+.blog-card h3{font-family:'Cormorant Garamond',Georgia,serif;font-size:17px;font-weight:600;color:var(--white);margin:0 0 12px;line-height:1.4}
+.blog-card p{color:var(--g1);font-size:13px;line-height:1.8;margin:0 0 18px}
+.blog-link{background:none;border:none;color:rgba(201,168,48,.65);font-size:10px;cursor:pointer;padding:0;letter-spacing:2px;text-transform:uppercase;font-family:'DM Sans',sans-serif;transition:color .2s}
+.blog-link:hover{color:var(--gold)}
 
-/* CONTACT */
-#contact{background:#EFEBE2;padding:80px 32px}
+/* ── CONTACT ── */
+#contact{background:var(--bg);padding:96px 32px}
 .contact-flex{display:flex;gap:36px;flex-wrap:wrap;max-width:1000px;margin:0 auto}
-.contact-info{flex:1;min-width:200px;background:#F7F3EC;border:1px solid #DDD6CB;padding:24px;display:flex;flex-direction:column;gap:14px}
+.contact-info{flex:1;min-width:200px;background:var(--bg-2);border:1px solid var(--border);padding:24px;display:flex;flex-direction:column;gap:14px}
 .contact-form{flex:2;min-width:280px}
 .form-row{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-bottom:12px}
-.form-input{border:1px solid #DDD6CB;background:#fff;padding:12px 14px;font-size:13px;width:100%;outline:none;color:#1F1C17}
-.form-input:focus{border-color:#C9A830}
+.form-input{border:1px solid var(--border);background:rgba(255,255,255,.04);padding:13px 16px;font-size:13px;width:100%;outline:none;color:var(--white);transition:border-color .2s}
+.form-input:focus{border-color:var(--gold)}
+.form-input::placeholder{color:var(--g2)}
+select.form-input option{background:var(--bg-2);color:var(--white)}
 textarea.form-input{resize:vertical}
-.form-success{border:1px solid rgba(201,168,48,.25);padding:48px;text-align:center;background:#F7F3EC}
-.form-success .check{width:40px;height:40px;border-radius:50%;background:#C9A830;display:flex;align-items:center;justify-content:center;margin:0 auto 16px;font-size:18px;color:#1F1C17}
-.form-success h3{font-family:'Palatino Linotype',Georgia,serif;font-size:20px;font-weight:700;margin:0 0 8px}
-.form-msg{font-size:11px;margin:0 0 8px;font-family:Georgia,serif;font-style:italic}
-.form-msg.warn{color:#C9A830}
-.form-msg.err{color:#c0392b;font-style:normal}
+.form-success{border:1px solid var(--border-g);padding:48px;text-align:center;background:var(--bg-2)}
+.form-success .check{width:40px;height:40px;border-radius:50%;background:var(--gold);display:flex;align-items:center;justify-content:center;margin:0 auto 16px;font-size:18px;color:#08070A}
+.form-success h3{font-family:'Cormorant Garamond',Georgia,serif;font-size:22px;font-weight:600;color:var(--white);margin:0 0 8px}
+.form-msg{font-size:11px;margin:0 0 8px;font-family:'DM Sans',sans-serif}
+.form-msg.warn{color:var(--gold)}
+.form-msg.err{color:#e05252}
 
-/* FOOTER */
-footer{background:#E4DCCE;border-top:2px solid #C9A830;padding:48px 32px 22px}
-.footer-inner{max-width:1200px;margin:0 auto}
-.footer-grid{display:flex;gap:32px;flex-wrap:wrap;margin-bottom:28px;padding-bottom:24px;border-bottom:1px solid #DDD6CB}
+/* ── FOOTER ── */
+footer{background:#050408;border-top:1px solid rgba(201,168,48,.2);padding:56px 32px 24px}
+.footer-inner{max-width:1240px;margin:0 auto}
+.footer-grid{display:flex;gap:40px;flex-wrap:wrap;margin-bottom:32px;padding-bottom:28px;border-bottom:1px solid rgba(255,255,255,.05)}
 .footer-brand{flex:2;min-width:200px}
-.footer-brand p{color:#9A8F82;font-size:12px;line-height:1.85;margin-top:14px;max-width:250px}
+.footer-brand p{color:var(--g2);font-size:12px;line-height:1.9;margin-top:14px;max-width:260px}
 .footer-col{flex:1;min-width:110px}
-.footer-col-title{font-size:9px;letter-spacing:2px;color:#C9A830;margin-bottom:14px;font-family:Georgia,serif;font-style:italic}
-.footer-col a,.footer-col span{display:block;color:#5C5448;font-size:12px;margin-bottom:8px;cursor:pointer;line-height:1.6;white-space:pre-line}
+.footer-col-title{font-size:9px;letter-spacing:2.5px;color:var(--gold);margin-bottom:16px;font-family:'DM Sans',sans-serif;text-transform:uppercase;opacity:.8}
+.footer-col a,.footer-col span,.footer-col button{display:block;color:var(--g2);font-size:12px;margin-bottom:8px;cursor:pointer;line-height:1.6;white-space:pre-line;background:none;border:none;padding:0;font-family:'DM Sans',sans-serif;text-align:left;transition:color .2s}
+.footer-col a:hover,.footer-col button:hover{color:var(--gold)}
 .footer-bottom{display:flex;justify-content:space-between;flex-wrap:wrap;gap:8px}
-.footer-bottom p{font-size:10px;color:#9A8F82}
+.footer-bottom p{font-size:10px;color:var(--g2);opacity:.5}
 
-/* MODALS */
-.modal-overlay{display:none;position:fixed;inset:0;background:rgba(30,26,18,.75);z-index:2000;overflow-y:auto;padding:40px 20px}
+/* ── MODALS ── */
+.modal-overlay{display:none;position:fixed;inset:0;background:rgba(5,4,8,.88);z-index:2000;overflow-y:auto;padding:40px 20px}
 .modal-overlay.open{display:flex;align-items:flex-start;justify-content:center}
-.modal-box{background:#F7F3EC;max-width:780px;width:100%;padding:52px;position:relative;margin:auto}
-.modal-close{position:absolute;top:18px;right:22px;background:none;border:none;font-size:26px;cursor:pointer;color:#9A8F82;line-height:1}
-.modal-close:hover{color:#1F1C17}
-.modal-cat{font-family:Georgia,serif;font-size:10px;color:#C9A830;letter-spacing:2.5px;font-style:italic;margin-bottom:12px}
-.modal-box h2{font-size:28px;margin:0 0 8px}
-.modal-date{font-size:11px;color:#9A8F82;display:block;margin-bottom:24px}
-.modal-rule{width:48px;height:2px;background:#C9A830;opacity:.6;margin-bottom:32px}
-.modal-body p{color:#5C5448;font-size:15px;line-height:1.9;margin-bottom:16px}
-.modal-body h3{font-family:'Palatino Linotype',Georgia,serif;font-size:19px;font-weight:700;color:#1F1C17;margin:32px 0 10px}
-.modal-cta{margin-top:40px;padding:24px 28px;background:#EFEBE2;border-left:3px solid #C9A830}
-.modal-cta p{color:#1F1C17;font-size:14px;margin-bottom:12px;font-weight:600}
+.modal-box{background:var(--bg-2);border:1px solid var(--border);max-width:780px;width:100%;padding:52px;position:relative;margin:auto}
+.modal-close{position:absolute;top:18px;right:22px;background:none;border:none;font-size:28px;cursor:pointer;color:var(--g2);line-height:1;transition:color .2s}
+.modal-close:hover{color:var(--white)}
+.modal-cat{font-family:'DM Sans',sans-serif;font-size:10px;color:var(--gold);letter-spacing:2.5px;text-transform:uppercase;margin-bottom:12px;opacity:.8}
+.modal-box h2{font-size:26px;margin:0 0 8px;color:var(--white)}
+.modal-date{font-size:11px;color:var(--g2);display:block;margin-bottom:24px}
+.modal-rule{width:48px;height:1.5px;background:var(--gold);opacity:.6;margin-bottom:32px}
+.modal-body p{color:var(--g1);font-size:15px;line-height:1.9;margin-bottom:16px}
+.modal-body h3{font-family:'Cormorant Garamond',Georgia,serif;font-size:20px;font-weight:600;color:var(--white);margin:32px 0 10px}
+.modal-cta{margin-top:40px;padding:24px 28px;background:var(--bg-3);border-left:2px solid var(--gold)}
+.modal-cta p{color:var(--white);font-size:14px;margin-bottom:12px;font-weight:500}
 
-/* RESPONSIVE */
+/* ── TESTIMONIALS ── */
+#testimonials{background:var(--bg);padding:96px 32px;border-bottom:1px solid var(--border)}
+.testimonials-wrap{max-width:1240px;margin:0 auto}
+.t-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:1px;background:var(--border);margin-top:48px}
+.t-card{background:var(--bg);padding:32px 28px;display:flex;flex-direction:column;transition:background .3s}
+.t-card:hover{background:rgba(255,255,255,.025)}
+.t-stars{color:var(--gold);letter-spacing:3px;font-size:12px;margin-bottom:16px}
+.t-quote{font-family:'Cormorant Garamond',Georgia,serif;font-style:italic;font-size:15px;color:var(--g1);line-height:1.8;flex:1;margin-bottom:22px}
+.t-author{display:flex;align-items:center;gap:12px;padding-top:18px;border-top:.5px solid var(--border)}
+.t-ini{width:34px;height:34px;min-width:34px;background:rgba(201,168,48,.08);border:.5px solid rgba(201,168,48,.3);display:flex;align-items:center;justify-content:center;font-size:10px;font-weight:600;color:var(--gold);letter-spacing:1px;font-family:'DM Sans',sans-serif}
+.t-name{font-size:12px;font-weight:600;color:var(--white);margin-bottom:2px}
+.t-role{font-size:10px;color:var(--g2)}
+@media(max-width:1023px){.t-grid{grid-template-columns:1fr 1fr}}
+@media(max-width:639px){.t-grid{grid-template-columns:1fr}#testimonials{padding:64px 20px}}
+
+/* ── PROCESS ── */
+#process{background:var(--bg-2);padding:96px 32px;border-bottom:1px solid var(--border)}
+.process-inner{max-width:960px;margin:0 auto}
+.process-steps{display:grid;grid-template-columns:1fr 52px 1fr 52px 1fr;align-items:start;margin-top:4px}
+.process-connector{display:flex;align-items:flex-start;padding-top:28px}
+.process-connector::after{content:'';display:block;width:100%;height:.5px;background:linear-gradient(90deg,var(--gold),rgba(201,168,48,.08));opacity:.45}
+.process-step{text-align:center;padding:0 8px}
+.process-num{font-family:'Cormorant Garamond',Georgia,serif;font-size:60px;font-weight:700;color:rgba(201,168,48,.08);line-height:1;margin-bottom:14px}
+.process-step h3{font-family:'Cormorant Garamond',Georgia,serif;font-size:18px;font-weight:600;color:var(--white);margin:0 0 10px}
+.process-step p{font-size:13px;color:var(--g1);line-height:1.85}
+@media(max-width:1023px){
+  .process-steps{grid-template-columns:1fr}
+  .process-connector{display:none}
+  .process-step{padding:24px 0;border-bottom:.5px solid var(--border);text-align:left}
+  .process-step:last-child{border-bottom:none}
+}
+@media(max-width:639px){#process{padding:64px 20px}}
+
+/* ── TRUST MARQUEE ── */
+#trust-strip{background:#0B0A0E;border-bottom:1px solid var(--border);overflow:hidden;padding:13px 0}
+@keyframes marqueeScroll{0%{transform:translateX(0)}100%{transform:translateX(-50%)}}
+.marquee-track{display:flex;align-items:center;white-space:nowrap;animation:marqueeScroll 36s linear infinite;width:max-content}
+.m-item{font-family:'DM Sans',sans-serif;font-size:10px;letter-spacing:2px;color:var(--g2);text-transform:uppercase;padding:0 24px}
+.m-sep{color:var(--gold);font-size:8px;opacity:.6;padding:0 2px}
+
+/* ── LIGHTBOX ── */
+#lightbox{display:none;position:fixed;inset:0;background:rgba(5,4,8,.97);z-index:3000;align-items:center;justify-content:center;gap:12px;padding:0 12px}
+#lightbox.open{display:flex}
+.lb-img-wrap{display:flex;align-items:center;justify-content:center;max-width:min(88vw,1100px);max-height:86vh}
+#lightbox-img{max-width:100%;max-height:86vh;object-fit:contain;display:block}
+.lb-close{position:fixed;top:14px;right:18px;background:none;border:none;color:rgba(240,237,231,.55);font-size:32px;cursor:pointer;line-height:1;padding:8px;transition:color .2s;z-index:1}
+.lb-close:hover{color:var(--gold)}
+.lb-btn{background:none;border:.5px solid rgba(240,237,231,.12);color:rgba(240,237,231,.55);font-size:24px;cursor:pointer;padding:14px 16px;line-height:1;transition:all .2s;flex-shrink:0}
+.lb-btn:hover{color:var(--gold);border-color:var(--gold)}
+.lb-counter{position:fixed;bottom:16px;left:50%;transform:translateX(-50%);font-size:10px;color:rgba(240,237,231,.25);letter-spacing:2.5px;font-family:'DM Sans',sans-serif}
+@media(max-width:639px){.lb-btn{padding:10px 12px;font-size:20px}}
+
+/* ── BACK TO TOP ── */
+#back-to-top{position:fixed;bottom:24px;right:24px;width:38px;height:38px;background:var(--bg-2);border:1px solid var(--border);cursor:pointer;display:flex;align-items:center;justify-content:center;opacity:0;transform:translateY(8px);transition:opacity .3s,transform .3s,border-color .25s;z-index:490;pointer-events:none}
+#back-to-top.visible{opacity:1;transform:translateY(0);pointer-events:auto}
+#back-to-top:hover{border-color:var(--gold)}
+@media(max-width:639px){#back-to-top{bottom:16px;right:16px}}
+
+/* ── SCROLL REVEAL ── */
+.reveal{opacity:0;transform:translateY(18px);transition:opacity .65s ease,transform .65s ease}
+.reveal.visible{opacity:1;transform:none}
+.r1{transition-delay:.1s}.r2{transition-delay:.2s}.r3{transition-delay:.3s}.r4{transition-delay:.4s}
+
+/* ── RESPONSIVE ── */
 @media(max-width:1023px){
   .services-grid{grid-template-columns:1fr 1fr}
   .portfolio-grid{grid-template-columns:1fr 1fr}
@@ -186,11 +312,10 @@ footer{background:#E4DCCE;border-top:2px solid #C9A830;padding:48px 32px 22px}
   .nav-inner{padding:0 20px}
   .nav-links,.nav-divider{display:none}
   .hamburger{display:flex}
-  .hero-inner{padding:60px 20px 48px}
-  h1{font-size:36px}
-  h2{font-size:26px}
+  .hero-inner{padding:100px 20px 64px}
+  h2{font-size:clamp(24px,6vw,34px)}
   .hero-sub{font-size:15px}
-  #services,#why,#about,#portfolio,#blog,#contact{padding:52px 20px}
+  #services,#why,#about,#portfolio,#blog,#contact{padding:64px 20px}
   .services-grid{grid-template-columns:1fr}
   .portfolio-grid{grid-template-columns:1fr}
   .blog-grid{grid-template-columns:1fr}
@@ -201,12 +326,12 @@ footer{background:#E4DCCE;border-top:2px solid #C9A830;padding:48px 32px 22px}
   .form-row{grid-template-columns:1fr}
   .stats{gap:8px}
   .stat{border-right:none;padding:8px 16px}
-  .hero-btns .btn-gold{width:100%}
-  .photo-slot{height:180px}
-  footer{padding:36px 20px 20px}
+  .hero-btns .btn-gold,.hero-btns .btn-ghost{width:100%}
+  .photo-slot{height:200px}
+  footer{padding:44px 20px 20px}
   .footer-grid{flex-direction:column;gap:24px}
   .footer-nav-col{display:none}
-  .modal-box{padding:28px 18px}
+  .modal-box{padding:28px 20px}
 }
 </style>
 </head>
@@ -216,35 +341,17 @@ footer{background:#E4DCCE;border-top:2px solid #C9A830;padding:48px 32px 22px}
 <header>
   <div class="nav-inner">
     <div class="logo">
-      <svg width="33" height="53" viewBox="0 0 110 88" fill="none">
-        <line x1="8" y1="82" x2="102" y2="82" stroke="#C9A830" stroke-width="0.5" opacity="0.6"/>
-        <polyline points="8,46 55,8 102,46" stroke="#C9A830" stroke-width="0.9" fill="none" stroke-linejoin="miter" stroke-linecap="square"/>
-        <line x1="55" y1="8" x2="55" y2="16" stroke="#C9A830" stroke-width="0.5" opacity="0.5"/>
-        <rect x="69" y="17" width="9" height="16" stroke="#C9A830" stroke-width="0.5" fill="none" opacity="0.75"/>
-        <line x1="67" y1="17" x2="80" y2="17" stroke="#C9A830" stroke-width="0.6" opacity="0.8"/>
-        <line x1="8" y1="46" x2="8" y2="82" stroke="#C9A830" stroke-width="0.9"/>
-        <line x1="102" y1="46" x2="102" y2="82" stroke="#C9A830" stroke-width="0.9"/>
-        <line x1="36" y1="82" x2="74" y2="82" stroke="#C9A830" stroke-width="1.3" stroke-linecap="square"/>
-        <line x1="33" y1="79" x2="77" y2="79" stroke="#C9A830" stroke-width="0.4" opacity="0.4"/>
-        <rect x="45" y="57" width="20" height="25" stroke="#C9A830" stroke-width="0.9" fill="none"/>
-        <line x1="45" y1="65" x2="65" y2="65" stroke="#C9A830" stroke-width="0.5" opacity="0.7"/>
-        <rect x="47" y="67" width="7" height="13" stroke="#C9A830" stroke-width="0.5" fill="none" opacity="0.55"/>
-        <rect x="56" y="67" width="7" height="13" stroke="#C9A830" stroke-width="0.5" fill="none" opacity="0.55"/>
-        <line x1="55" y1="57" x2="55" y2="65" stroke="#C9A830" stroke-width="0.5" opacity="0.55"/>
-        <circle cx="54" cy="74" r="1.2" fill="#C9A830" opacity="0.7"/>
-        <rect x="16" y="53" width="18" height="16" stroke="#C9A830" stroke-width="0.9" fill="none"/>
-        <line x1="25" y1="53" x2="25" y2="69" stroke="#C9A830" stroke-width="0.5" opacity="0.6"/>
-        <line x1="16" y1="61" x2="34" y2="61" stroke="#C9A830" stroke-width="0.5" opacity="0.6"/>
-        <line x1="14" y1="69" x2="36" y2="69" stroke="#C9A830" stroke-width="0.6" opacity="0.5"/>
-        <rect x="76" y="53" width="18" height="16" stroke="#C9A830" stroke-width="0.9" fill="none"/>
-        <line x1="85" y1="53" x2="85" y2="69" stroke="#C9A830" stroke-width="0.5" opacity="0.6"/>
-        <line x1="76" y1="61" x2="94" y2="61" stroke="#C9A830" stroke-width="0.5" opacity="0.6"/>
-        <line x1="74" y1="69" x2="96" y2="69" stroke="#C9A830" stroke-width="0.6" opacity="0.5"/>
-        <polygon points="55,22 65,34 45,34" stroke="#C9A830" stroke-width="0.5" fill="none" opacity="0.5"/>
-        <line x1="55" y1="24" x2="55" y2="33" stroke="#C9A830" stroke-width="0.4" opacity="0.35"/>
+      <svg class="logo-mark" width="40" height="48" viewBox="0 0 44 52" fill="none" aria-hidden="true">
+        <line class="lm-top" x1="6" y1="6" x2="18" y2="6" stroke="#C9A830" stroke-width="2" stroke-linecap="square"/>
+        <line class="lm-v" x1="12" y1="6" x2="12" y2="48" stroke="#C9A830" stroke-width="2" stroke-linecap="square"/>
+        <line class="lm-h" x1="12" y1="48" x2="40" y2="48" stroke="#C9A830" stroke-width="2" stroke-linecap="square"/>
+        <polyline class="lm-sq" points="12,38 22,38 22,48" stroke="#C9A830" stroke-width="1" stroke-linecap="square" fill="none" opacity="0.45"/>
       </svg>
       <div class="logo-divider"></div>
-      <div><div class="logo-name">JENCO</div><div class="logo-sub">CONSTRUCTION</div></div>
+      <div>
+        <div class="logo-name"><span class="ll" style="--d:0s">J</span><span class="ll" style="--d:.06s">E</span><span class="ll" style="--d:.12s">N</span><span class="ll" style="--d:.18s">C</span><span class="ll" style="--d:.24s">O</span></div>
+        <div class="logo-sub logo-sub-anim">CONSTRUCTION</div>
+      </div>
     </div>
     <div class="nav-links">
       <button onclick="go('home')">Home</button>
@@ -270,58 +377,57 @@ footer{background:#E4DCCE;border-top:2px solid #C9A830;padding:48px 32px 22px}
 <!-- HERO -->
 <section id="home">
   <div class="hero-inner">
-    <svg width="77" height="62" viewBox="0 0 110 88" fill="none" style="margin:0 auto 28px">
-      <line x1="8" y1="82" x2="102" y2="82" stroke="#C9A830" stroke-width="0.5" opacity="0.6"/>
-      <polyline points="8,46 55,8 102,46" stroke="#C9A830" stroke-width="0.9" fill="none" stroke-linejoin="miter" stroke-linecap="square"/>
-      <line x1="55" y1="8" x2="55" y2="16" stroke="#C9A830" stroke-width="0.5" opacity="0.5"/>
-      <rect x="69" y="17" width="9" height="16" stroke="#C9A830" stroke-width="0.5" fill="none" opacity="0.75"/>
-      <line x1="67" y1="17" x2="80" y2="17" stroke="#C9A830" stroke-width="0.6" opacity="0.8"/>
-      <line x1="8" y1="46" x2="8" y2="82" stroke="#C9A830" stroke-width="0.9"/>
-      <line x1="102" y1="46" x2="102" y2="82" stroke="#C9A830" stroke-width="0.9"/>
-      <line x1="36" y1="82" x2="74" y2="82" stroke="#C9A830" stroke-width="1.3" stroke-linecap="square"/>
-      <line x1="33" y1="79" x2="77" y2="79" stroke="#C9A830" stroke-width="0.4" opacity="0.4"/>
-      <rect x="45" y="57" width="20" height="25" stroke="#C9A830" stroke-width="0.9" fill="none"/>
-      <line x1="45" y1="65" x2="65" y2="65" stroke="#C9A830" stroke-width="0.5" opacity="0.7"/>
-      <rect x="47" y="67" width="7" height="13" stroke="#C9A830" stroke-width="0.5" fill="none" opacity="0.55"/>
-      <rect x="56" y="67" width="7" height="13" stroke="#C9A830" stroke-width="0.5" fill="none" opacity="0.55"/>
-      <line x1="55" y1="57" x2="55" y2="65" stroke="#C9A830" stroke-width="0.5" opacity="0.55"/>
-      <circle cx="54" cy="74" r="1.2" fill="#C9A830" opacity="0.7"/>
-      <rect x="16" y="53" width="18" height="16" stroke="#C9A830" stroke-width="0.9" fill="none"/>
-      <line x1="25" y1="53" x2="25" y2="69" stroke="#C9A830" stroke-width="0.5" opacity="0.6"/>
-      <line x1="16" y1="61" x2="34" y2="61" stroke="#C9A830" stroke-width="0.5" opacity="0.6"/>
-      <line x1="14" y1="69" x2="36" y2="69" stroke="#C9A830" stroke-width="0.6" opacity="0.5"/>
-      <rect x="76" y="53" width="18" height="16" stroke="#C9A830" stroke-width="0.9" fill="none"/>
-      <line x1="85" y1="53" x2="85" y2="69" stroke="#C9A830" stroke-width="0.5" opacity="0.6"/>
-      <line x1="76" y1="61" x2="94" y2="61" stroke="#C9A830" stroke-width="0.5" opacity="0.6"/>
-      <line x1="74" y1="69" x2="96" y2="69" stroke="#C9A830" stroke-width="0.6" opacity="0.5"/>
-      <polygon points="55,22 65,34 45,34" stroke="#C9A830" stroke-width="0.5" fill="none" opacity="0.5"/>
-      <line x1="55" y1="24" x2="55" y2="33" stroke="#C9A830" stroke-width="0.4" opacity="0.35"/>
-    </svg>
     <div class="hero-badge"><div class="hero-diamond"></div><span>Licensed &amp; Insured General Contractor</span><div class="hero-diamond"></div></div>
-    <h1>Reliable Solutions</h1>
+    <h1>Reliable<br><em>Solutions.</em></h1>
     <div class="hero-rule"></div>
     <p class="hero-sub">Nationwide Property Repair, Maintenance and Full Renovations for Short-Term Rentals</p>
-    <p class="hero-loc">Coordinated from Meridian, Idaho — Servicing the U.S. including Hawaii &amp; Virgin Islands</p>
+    <p class="hero-loc">Coordinated from Meridian, Idaho — Servicing all 50 States, Hawaii &amp; U.S. Virgin Islands</p>
     <div class="hero-btns">
       <button class="btn-gold" onclick="go('contact')">Get a Free Quote</button>
-      <button class="btn-gold outline" onclick="go('services')">Our Services</button>
+      <button class="btn-ghost" onclick="go('services')">View Services</button>
     </div>
     <div class="stats">
-      <div class="stat"><div class="stat-n">500+</div><div class="stat-l">Properties Served</div></div>
-      <div class="stat"><div class="stat-n">All 50</div><div class="stat-l">States Covered</div></div>
-      <div class="stat"><div class="stat-n">24/7</div><div class="stat-l">Emergency</div></div>
-      <div class="stat"><div class="stat-n">100%</div><div class="stat-l">Licensed</div></div>
+      <div class="stat"><div class="stat-n" id="sn-props">500+</div><div class="stat-l">Properties Served</div></div>
+      <div class="stat"><div class="stat-n" id="sn-states">All 50</div><div class="stat-l">States Covered</div></div>
+      <div class="stat"><div class="stat-n" id="sn-hours">24/7</div><div class="stat-l">Emergency</div></div>
+      <div class="stat"><div class="stat-n" id="sn-licensed">100%</div><div class="stat-l">Licensed</div></div>
     </div>
   </div>
+  <button class="scroll-indicator" onclick="go('services')" aria-label="Scroll to services">
+    <div class="scroll-line"><div class="scroll-dot"></div></div>
+    <span>Scroll</span>
+  </button>
 </section>
+
+<!-- TRUST STRIP -->
+<div id="trust-strip" aria-hidden="true">
+  <div class="marquee-track">
+    <span class="m-item">Licensed General Contractor</span><span class="m-sep">◆</span>
+    <span class="m-item">Fully Insured</span><span class="m-sep">◆</span>
+    <span class="m-item">500+ Properties Served</span><span class="m-sep">◆</span>
+    <span class="m-item">All 50 States + USVI</span><span class="m-sep">◆</span>
+    <span class="m-item">24/7 Emergency Response</span><span class="m-sep">◆</span>
+    <span class="m-item">Fast Turnaround Guaranteed</span><span class="m-sep">◆</span>
+    <span class="m-item">STR Specialists</span><span class="m-sep">◆</span>
+    <span class="m-item">Meridian, Idaho — Nationwide</span><span class="m-sep">◆</span>
+    <span class="m-item">Licensed General Contractor</span><span class="m-sep">◆</span>
+    <span class="m-item">Fully Insured</span><span class="m-sep">◆</span>
+    <span class="m-item">500+ Properties Served</span><span class="m-sep">◆</span>
+    <span class="m-item">All 50 States + USVI</span><span class="m-sep">◆</span>
+    <span class="m-item">24/7 Emergency Response</span><span class="m-sep">◆</span>
+    <span class="m-item">Fast Turnaround Guaranteed</span><span class="m-sep">◆</span>
+    <span class="m-item">STR Specialists</span><span class="m-sep">◆</span>
+    <span class="m-item">Meridian, Idaho — Nationwide</span><span class="m-sep">◆</span>
+  </div>
+</div>
 
 <!-- SERVICES -->
 <section id="services">
-  <div style="max-width:1200px;margin:0 auto">
-    <div style="margin-bottom:36px;max-width:580px">
+  <div style="max-width:1240px;margin:0 auto">
+    <div style="margin-bottom:48px;max-width:580px" class="reveal">
       <div class="sec-label"><div class="sec-label-line"></div><span>What We Do</span></div>
       <h2>Full-Spectrum STR Property Services</h2>
-      <p style="font-size:14px;color:#5C5448;line-height:1.8">From emergency repairs to full property setups — the team that keeps short-term rentals running, earning, and impressing guests every day.</p>
+      <p style="font-size:14px;color:var(--g1);line-height:1.8">From emergency repairs to full property setups — the team that keeps short-term rentals running, earning, and impressing guests every day.</p>
     </div>
     <div class="services-grid">
       <div class="service-card"><div class="service-bar"></div><h3>Damage Repairs</h3><p>From minor fixes to major restoration — we efficiently handle damage repairs to get your property back to five-star condition fast.</p><button class="service-link" onclick="go('contact')">Get in touch →</button></div>
@@ -336,13 +442,42 @@ footer{background:#E4DCCE;border-top:2px solid #C9A830;padding:48px 32px 22px}
   </div>
 </section>
 
+<!-- HOW IT WORKS -->
+<section id="process">
+  <div class="process-inner">
+    <div style="text-align:center;margin-bottom:56px" class="reveal">
+      <div class="sec-label center"><div class="sec-label-line"></div><span>How It Works</span><div class="sec-label-line"></div></div>
+      <h2>Simple. Fast. Done Right.</h2>
+    </div>
+    <div class="process-steps">
+      <div class="process-step reveal">
+        <div class="process-num">01</div>
+        <h3>Request a Quote</h3>
+        <p>Tell us about your property and what you need. We respond within 24 hours with a clear plan and pricing.</p>
+      </div>
+      <div class="process-connector" aria-hidden="true"></div>
+      <div class="process-step reveal r1">
+        <div class="process-num">02</div>
+        <h3>We Coordinate Everything</h3>
+        <p>Jenco handles all scheduling, sourcing, and project management. You stay informed without lifting a finger.</p>
+      </div>
+      <div class="process-connector" aria-hidden="true"></div>
+      <div class="process-step reveal r2">
+        <div class="process-num">03</div>
+        <h3>Property Back Online</h3>
+        <p>Work completed to spec — typically within 24–72 hours. Your listing stays live and earning 5-star reviews.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
 <!-- WHY JENCO -->
 <section id="why">
   <div class="why-flex">
-    <div style="flex:1;min-width:260px">
+    <div style="flex:1;min-width:260px" class="reveal">
       <div class="sec-label"><div class="sec-label-line"></div><span>Why Jenco Construction</span></div>
       <h2>When Every Day Matters, You Need a Pro</h2>
-      <p style="font-size:14px;color:#5C5448;line-height:1.85;margin-bottom:20px">Short-term rental problems don't wait for business hours. A broken HVAC, water damage, or a plumbing emergency means cancelled bookings and lost revenue. Jenco moves fast and does it right — big project or small.</p>
+      <p style="font-size:14px;color:var(--g1);line-height:1.85;margin-bottom:24px">Short-term rental problems don't wait for business hours. A broken HVAC, water damage, or a plumbing emergency means cancelled bookings and lost revenue. Jenco moves fast and does it right — big project or small.</p>
       <button class="btn-gold" onclick="go('contact')">Schedule a Consultation</button>
     </div>
     <div class="why-grid">
@@ -354,24 +489,60 @@ footer{background:#E4DCCE;border-top:2px solid #C9A830;padding:48px 32px 22px}
   </div>
 </section>
 
+<!-- TESTIMONIALS -->
+<section id="testimonials">
+  <div class="testimonials-wrap">
+    <div style="text-align:center" class="reveal">
+      <div class="sec-label center"><div class="sec-label-line"></div><span>Client Stories</span><div class="sec-label-line"></div></div>
+      <h2>What STR Owners Say</h2>
+    </div>
+    <div class="t-grid">
+      <div class="t-card reveal">
+        <div class="t-stars">★★★★★</div>
+        <p class="t-quote">"Jenco responded to a burst pipe at my Maui property at midnight. By morning, repairs were underway and my guests were taken care of. This team saved a 5-star rating I thought was gone."</p>
+        <div class="t-author">
+          <div class="t-ini">SM</div>
+          <div><div class="t-name">Sarah M.</div><div class="t-role">Property Manager · 14 Units · Hawaii</div></div>
+        </div>
+      </div>
+      <div class="t-card reveal r1">
+        <div class="t-stars">★★★★★</div>
+        <p class="t-quote">"I've used four different contractors for my ski cabin. Nobody comes close to Jenco's speed and communication. Every repair is done right the first time — no callbacks, no excuses."</p>
+        <div class="t-author">
+          <div class="t-ini">DR</div>
+          <div><div class="t-name">David R.</div><div class="t-role">Airbnb Superhost · Breckenridge, CO</div></div>
+        </div>
+      </div>
+      <div class="t-card reveal r2">
+        <div class="t-stars">★★★★★</div>
+        <p class="t-quote">"They turned an empty property into a fully furnished, guest-ready listing in under two weeks. The photos looked incredible and I was booked within 48 hours. Absolutely incredible team."</p>
+        <div class="t-author">
+          <div class="t-ini">JK</div>
+          <div><div class="t-name">Jennifer K.</div><div class="t-role">STR Investor · Nashville, TN</div></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
 <!-- ABOUT -->
 <section id="about">
   <div class="about-flex">
-    <div class="about-left">
+    <div class="about-left reveal">
       <div class="office-photo">
-        <img src="https://res.cloudinary.com/dvdzrafcn/image/upload/v1775068788/preview_1_dq6fyx.webp" alt="Jenco Construction Office" onerror="this.style.display='none'"/>
+        <img src="https://res.cloudinary.com/dvdzrafcn/image/upload/v1775068788/preview_1_dq6fyx.webp" alt="Jenco Construction headquarters in Meridian, Idaho" loading="lazy" onerror="this.style.display='none'"/>
         <div class="office-caption"><h5>Jenco Construction HQ</h5><p>3140 W Belltower Dr · Meridian, ID</p></div>
       </div>
       <div class="contact-card">
         <div class="contact-divider"></div>
-        <div class="contact-item"><div class="contact-lbl">PHONE</div><div class="contact-val">208-203-7460</div></div>
-        <div class="contact-item"><div class="contact-lbl">EMAIL</div><div class="contact-val">kjensen@jencoventures.com</div></div>
+        <div class="contact-item"><div class="contact-lbl">PHONE</div><div class="contact-val"><a href="tel:2082037460">208-203-7460</a></div></div>
+        <div class="contact-item"><div class="contact-lbl">EMAIL</div><div class="contact-val"><a href="mailto:kjensen@jencoventures.com">kjensen@jencoventures.com</a></div></div>
         <div class="contact-item"><div class="contact-lbl">ADDRESS</div><div class="contact-val">3140 W Belltower Dr. Suite 100&#10;Meridian, ID 83646</div></div>
         <div class="contact-item"><div class="contact-lbl">SERVICE AREA</div><div class="contact-val">United States, Hawaii &amp; U.S. Virgin Islands</div></div>
-        <div class="emergency-box"><p>24/7 Emergency Response</p><span>Call 208-203-7460</span></div>
+        <div class="emergency-box"><p>24/7 Emergency Response</p><span><a href="tel:2082037460">Call 208-203-7460</a></span></div>
       </div>
     </div>
-    <div class="about-right">
+    <div class="about-right reveal r1">
       <div class="sec-label"><div class="sec-label-line"></div><span>About Us</span></div>
       <h2>Built for the Short-Term Rental Industry</h2>
       <p>Jenco Construction was founded with one mission: to give short-term rental property owners and managers a reliable construction and maintenance partner they can count on, from coast to coast. We understand that when something breaks in your rental, you cannot afford to wait.</p>
@@ -389,39 +560,39 @@ footer{background:#E4DCCE;border-top:2px solid #C9A830;padding:48px 32px 22px}
 
 <!-- PORTFOLIO -->
 <section id="portfolio">
-  <div style="max-width:1200px;margin:0 auto">
-    <div style="margin-bottom:36px;max-width:580px">
+  <div style="max-width:1240px;margin:0 auto">
+    <div style="margin-bottom:48px;max-width:580px" class="reveal">
       <div class="sec-label"><div class="sec-label-line"></div><span>Our Work</span></div>
       <h2>Properties We've Transformed</h2>
-      <p style="font-size:14px;color:#5C5448;line-height:1.8">From luxury Hawaii retreats to fully designed STR setups — a look at the level of work Jenco brings to every project.</p>
+      <p style="font-size:14px;color:var(--g1);line-height:1.8">From luxury Hawaii retreats to fully designed STR setups — a look at the level of work Jenco brings to every project.</p>
     </div>
     <div class="portfolio-grid">
-      <div class="photo-slot"><img src="https://res.cloudinary.com/dvdzrafcn/image/upload/v1775068788/preview_18_mhgetv.webp" onerror="this.style.display='none'" alt=""/></div>
-      <div class="photo-slot"><img src="https://res.cloudinary.com/dvdzrafcn/image/upload/v1775068788/preview_4_lqaq0u.webp" onerror="this.style.display='none'" alt=""/></div>
-      <div class="photo-slot"><img src="https://res.cloudinary.com/dvdzrafcn/image/upload/v1775068788/preview_5_wsmykv.webp" onerror="this.style.display='none'" alt=""/></div>
-      <div class="photo-slot"><img src="https://res.cloudinary.com/dvdzrafcn/image/upload/v1775068788/preview_12_wapgrz.webp" onerror="this.style.display='none'" alt=""/></div>
-      <div class="photo-slot"><img src="https://res.cloudinary.com/dvdzrafcn/image/upload/v1775068788/preview_6_q7yjzx.webp" onerror="this.style.display='none'" alt=""/></div>
-      <div class="photo-slot"><img src="https://res.cloudinary.com/dvdzrafcn/image/upload/v1775068788/preview_9_d4ptmb.webp" onerror="this.style.display='none'" alt=""/></div>
-      <div class="photo-slot"><img src="https://res.cloudinary.com/dvdzrafcn/image/upload/v1775068788/preview_11_nknoeo.webp" onerror="this.style.display='none'" alt=""/></div>
-      <div class="photo-slot"><img src="https://res.cloudinary.com/dvdzrafcn/image/upload/v1775068788/preview_13_ujzyjg.webp" onerror="this.style.display='none'" alt=""/></div>
-      <div class="photo-slot"><img src="https://res.cloudinary.com/dvdzrafcn/image/upload/v1775068788/preview_10_niztfo.webp" onerror="this.style.display='none'" alt=""/></div>
-      <div class="photo-slot"><img src="https://res.cloudinary.com/dvdzrafcn/image/upload/v1775068788/preview_14_xhldfq.webp" onerror="this.style.display='none'" alt=""/></div>
-      <div class="photo-slot"><img src="https://res.cloudinary.com/dvdzrafcn/image/upload/v1775068788/preview_15_vwvbrs.webp" onerror="this.style.display='none'" alt=""/></div>
-      <div class="photo-slot"><img src="https://res.cloudinary.com/dvdzrafcn/image/upload/v1775068788/preview_19_yfnruv.webp" onerror="this.style.display='none'" alt=""/></div>
-      <div class="photo-slot"><img src="https://res.cloudinary.com/dvdzrafcn/image/upload/v1775068788/preview_16_qg3pde.webp" onerror="this.style.display='none'" alt=""/></div>
-      <div class="photo-slot"><img src="https://res.cloudinary.com/dvdzrafcn/image/upload/v1775068788/preview_17_fqjbh4.webp" onerror="this.style.display='none'" alt=""/></div>
-      <div class="photo-slot"><img src="https://res.cloudinary.com/dvdzrafcn/image/upload/v1775068788/preview_mxlqgh.webp" onerror="this.style.display='none'" alt=""/></div>
-      <div class="photo-slot"><img src="https://res.cloudinary.com/dvdzrafcn/image/upload/v1775068788/DSC01984_olwvo3.webp" onerror="this.style.display='none'" alt=""/></div>
-      <div class="photo-slot"><img src="https://res.cloudinary.com/dvdzrafcn/image/upload/v1775068788/DSC02291_nqdkv3.webp" onerror="this.style.display='none'" alt=""/></div>
-      <div class="photo-slot"><img src="https://res.cloudinary.com/dvdzrafcn/image/upload/v1775068788/preview_3_vvjjbx.webp" onerror="this.style.display='none'" alt=""/></div>
+      <div class="photo-slot"><img src="https://res.cloudinary.com/dvdzrafcn/image/upload/v1775068788/preview_18_mhgetv.webp" loading="lazy" onerror="this.style.display='none'" alt=""/></div>
+      <div class="photo-slot"><img src="https://res.cloudinary.com/dvdzrafcn/image/upload/v1775068788/preview_4_lqaq0u.webp" loading="lazy" onerror="this.style.display='none'" alt=""/></div>
+      <div class="photo-slot"><img src="https://res.cloudinary.com/dvdzrafcn/image/upload/v1775068788/preview_5_wsmykv.webp" loading="lazy" onerror="this.style.display='none'" alt=""/></div>
+      <div class="photo-slot"><img src="https://res.cloudinary.com/dvdzrafcn/image/upload/v1775068788/preview_12_wapgrz.webp" loading="lazy" onerror="this.style.display='none'" alt=""/></div>
+      <div class="photo-slot"><img src="https://res.cloudinary.com/dvdzrafcn/image/upload/v1775068788/preview_6_q7yjzx.webp" loading="lazy" onerror="this.style.display='none'" alt=""/></div>
+      <div class="photo-slot"><img src="https://res.cloudinary.com/dvdzrafcn/image/upload/v1775068788/preview_9_d4ptmb.webp" loading="lazy" onerror="this.style.display='none'" alt=""/></div>
+      <div class="photo-slot"><img src="https://res.cloudinary.com/dvdzrafcn/image/upload/v1775068788/preview_11_nknoeo.webp" loading="lazy" onerror="this.style.display='none'" alt=""/></div>
+      <div class="photo-slot"><img src="https://res.cloudinary.com/dvdzrafcn/image/upload/v1775068788/preview_13_ujzyjg.webp" loading="lazy" onerror="this.style.display='none'" alt=""/></div>
+      <div class="photo-slot"><img src="https://res.cloudinary.com/dvdzrafcn/image/upload/v1775068788/preview_10_niztfo.webp" loading="lazy" onerror="this.style.display='none'" alt=""/></div>
+      <div class="photo-slot"><img src="https://res.cloudinary.com/dvdzrafcn/image/upload/v1775068788/preview_14_xhldfq.webp" loading="lazy" onerror="this.style.display='none'" alt=""/></div>
+      <div class="photo-slot"><img src="https://res.cloudinary.com/dvdzrafcn/image/upload/v1775068788/preview_15_vwvbrs.webp" loading="lazy" onerror="this.style.display='none'" alt=""/></div>
+      <div class="photo-slot"><img src="https://res.cloudinary.com/dvdzrafcn/image/upload/v1775068788/preview_19_yfnruv.webp" loading="lazy" onerror="this.style.display='none'" alt=""/></div>
+      <div class="photo-slot"><img src="https://res.cloudinary.com/dvdzrafcn/image/upload/v1775068788/preview_16_qg3pde.webp" loading="lazy" onerror="this.style.display='none'" alt=""/></div>
+      <div class="photo-slot"><img src="https://res.cloudinary.com/dvdzrafcn/image/upload/v1775068788/preview_17_fqjbh4.webp" loading="lazy" onerror="this.style.display='none'" alt=""/></div>
+      <div class="photo-slot"><img src="https://res.cloudinary.com/dvdzrafcn/image/upload/v1775068788/preview_mxlqgh.webp" loading="lazy" onerror="this.style.display='none'" alt=""/></div>
+      <div class="photo-slot"><img src="https://res.cloudinary.com/dvdzrafcn/image/upload/v1775068788/DSC01984_olwvo3.webp" loading="lazy" onerror="this.style.display='none'" alt=""/></div>
+      <div class="photo-slot"><img src="https://res.cloudinary.com/dvdzrafcn/image/upload/v1775068788/DSC02291_nqdkv3.webp" loading="lazy" onerror="this.style.display='none'" alt=""/></div>
+      <div class="photo-slot"><img src="https://res.cloudinary.com/dvdzrafcn/image/upload/v1775068788/preview_3_vvjjbx.webp" loading="lazy" onerror="this.style.display='none'" alt=""/></div>
     </div>
   </div>
 </section>
 
 <!-- BLOG -->
 <section id="blog">
-  <div style="max-width:1200px;margin:0 auto">
-    <div style="text-align:center">
+  <div style="max-width:1240px;margin:0 auto">
+    <div style="text-align:center" class="reveal">
       <div class="sec-label center"><div class="sec-label-line"></div><span>STR Insights</span><div class="sec-label-line"></div></div>
       <h2>From the Jenco Blog</h2>
     </div>
@@ -439,15 +610,15 @@ footer{background:#E4DCCE;border-top:2px solid #C9A830;padding:48px 32px 22px}
     <div style="text-align:center;margin-bottom:40px">
       <div class="sec-label center"><div class="sec-label-line"></div><span>Get In Touch</span><div class="sec-label-line"></div></div>
       <h2>Ready to Protect Your Investment?</h2>
-      <p style="font-size:14px;color:#5C5448;max-width:460px;margin:0 auto;line-height:1.8">Tell us about your property and what you need. We'll respond within 24 hours with a plan and a quote.</p>
+      <p style="font-size:14px;color:var(--g1);max-width:460px;margin:0 auto;line-height:1.8">Tell us about your property and what you need. We'll respond within 24 hours with a plan and a quote.</p>
     </div>
     <div class="contact-flex">
       <div class="contact-info">
-        <div class="contact-item"><div class="contact-lbl">PHONE</div><div class="contact-val">208-203-7460</div></div>
-        <div class="contact-item"><div class="contact-lbl">EMAIL</div><div class="contact-val">kjensen@jencoventures.com</div></div>
+        <div class="contact-item"><div class="contact-lbl">PHONE</div><div class="contact-val"><a href="tel:2082037460">208-203-7460</a></div></div>
+        <div class="contact-item"><div class="contact-lbl">EMAIL</div><div class="contact-val"><a href="mailto:kjensen@jencoventures.com">kjensen@jencoventures.com</a></div></div>
         <div class="contact-item"><div class="contact-lbl">ADDRESS</div><div class="contact-val">3140 W Belltower Dr. Suite 100&#10;Meridian, ID 83646</div></div>
         <div class="contact-item"><div class="contact-lbl">WEBSITE</div><div class="contact-val">jencoventures.com</div></div>
-        <div class="emergency-box"><p>24/7 Emergency Line</p><span>Call 208-203-7460</span></div>
+        <div class="emergency-box"><p>24/7 Emergency Line</p><span><a href="tel:2082037460">Call 208-203-7460</a></span></div>
       </div>
       <div class="contact-form" id="contactForm">
         <div class="form-row">
@@ -484,7 +655,12 @@ footer{background:#E4DCCE;border-top:2px solid #C9A830;padding:48px 32px 22px}
     <div class="footer-grid">
       <div class="footer-brand">
         <div class="logo">
-          <svg width="28" height="45" viewBox="0 0 110 88" fill="none"><line x1="8" y1="82" x2="102" y2="82" stroke="#C9A830" stroke-width="0.5" opacity="0.6"/><polyline points="8,46 55,8 102,46" stroke="#C9A830" stroke-width="0.9" fill="none"/><line x1="8" y1="46" x2="8" y2="82" stroke="#C9A830" stroke-width="0.9"/><line x1="102" y1="46" x2="102" y2="82" stroke="#C9A830" stroke-width="0.9"/><rect x="45" y="57" width="20" height="25" stroke="#C9A830" stroke-width="0.9" fill="none"/><rect x="16" y="53" width="18" height="16" stroke="#C9A830" stroke-width="0.9" fill="none"/><rect x="76" y="53" width="18" height="16" stroke="#C9A830" stroke-width="0.9" fill="none"/></svg>
+          <svg width="34" height="40" viewBox="0 0 44 52" fill="none" aria-hidden="true">
+            <line x1="6" y1="6" x2="18" y2="6" stroke="#C9A830" stroke-width="2" stroke-linecap="square"/>
+            <line x1="12" y1="6" x2="12" y2="48" stroke="#C9A830" stroke-width="2" stroke-linecap="square"/>
+            <line x1="12" y1="48" x2="40" y2="48" stroke="#C9A830" stroke-width="2" stroke-linecap="square"/>
+            <polyline points="12,38 22,38 22,48" stroke="#C9A830" stroke-width="1" stroke-linecap="square" fill="none" opacity="0.45"/>
+          </svg>
           <div class="logo-divider"></div>
           <div><div class="logo-name">JENCO</div><div class="logo-sub">CONSTRUCTION</div></div>
         </div>
@@ -627,6 +803,122 @@ async function submitForm(){
     else{err.style.display='block';btn.disabled=false;btn.textContent='Send Message →';}
   }catch(e){err.style.display='block';btn.disabled=false;btn.textContent='Send Message →';}
 }
+
+/* ── NEW ENHANCEMENTS ── */
+
+/* Header scroll */
+window.addEventListener('scroll',function(){
+  document.querySelector('header').classList.toggle('scrolled',window.scrollY>40);
+  var btt=document.getElementById('back-to-top');
+  if(btt)btt.classList.toggle('visible',window.scrollY>420);
+},{passive:true});
+
+/* Scroll reveal */
+(function(){
+  var els=document.querySelectorAll('.reveal');
+  if(!els.length||!window.IntersectionObserver)return;
+  var obs=new IntersectionObserver(function(entries){
+    entries.forEach(function(e){if(e.isIntersecting){e.target.classList.add('visible');obs.unobserve(e.target);}});
+  },{threshold:0.12});
+  els.forEach(function(el){obs.observe(el);});
+})();
+
+/* Stats counter */
+(function(){
+  var statsEl=document.querySelector('.stats');
+  if(!statsEl||!window.IntersectionObserver)return;
+  var done=false;
+  var targets=[
+    {id:'sn-props',val:500,suffix:'+'},
+    {id:'sn-states',val:50,pre:'All '},
+    {id:'sn-hours',val:24,suffix:'/7'},
+    {id:'sn-licensed',val:100,suffix:'%'}
+  ];
+  function run(){
+    if(done)return;done=true;
+    targets.forEach(function(t){
+      var el=document.getElementById(t.id);
+      if(!el)return;
+      var start=0,dur=1600,t0=null;
+      (function tick(ts){
+        if(!t0)t0=ts;
+        var p=Math.min((ts-t0)/dur,1);
+        var e=1-Math.pow(1-p,3);
+        el.textContent=(t.pre||'')+Math.round(e*t.val)+(t.suffix||'');
+        if(p<1)requestAnimationFrame(tick);
+      })(performance.now());
+    });
+  }
+  var obs=new IntersectionObserver(function(en){if(en[0].isIntersecting){run();obs.disconnect();}},{threshold:0.5});
+  obs.observe(statsEl);
+})();
+
+/* Portfolio lightbox */
+var _lbImgs=[],_lbIdx=0;
+(function(){
+  document.querySelectorAll('#portfolio .photo-slot').forEach(function(slot,i){
+    var img=slot.querySelector('img');
+    if(img)_lbImgs.push(img.src);
+    slot.addEventListener('click',function(){openLb(i);});
+    slot.setAttribute('role','button');
+    slot.setAttribute('tabindex','0');
+    slot.addEventListener('keydown',function(e){if(e.key==='Enter'||e.key===' '){e.preventDefault();openLb(i);}});
+  });
+})();
+function openLb(i){
+  _lbIdx=i;
+  document.getElementById('lightbox-img').src=_lbImgs[i];
+  document.getElementById('lb-counter').textContent=(i+1)+' / '+_lbImgs.length;
+  document.getElementById('lightbox').classList.add('open');
+  document.body.style.overflow='hidden';
+}
+function closeLb(){document.getElementById('lightbox').classList.remove('open');document.body.style.overflow='';}
+function lbNext(){_lbIdx=(_lbIdx+1)%_lbImgs.length;document.getElementById('lightbox-img').src=_lbImgs[_lbIdx];document.getElementById('lb-counter').textContent=(_lbIdx+1)+' / '+_lbImgs.length;}
+function lbPrev(){_lbIdx=(_lbIdx-1+_lbImgs.length)%_lbImgs.length;document.getElementById('lightbox-img').src=_lbImgs[_lbIdx];document.getElementById('lb-counter').textContent=(_lbIdx+1)+' / '+_lbImgs.length;}
+
+/* Touch swipe on lightbox */
+(function(){
+  var lb=document.getElementById('lightbox');
+  if(!lb)return;
+  var sx=0;
+  lb.addEventListener('touchstart',function(e){sx=e.touches[0].clientX;},{passive:true});
+  lb.addEventListener('touchend',function(e){var d=sx-e.changedTouches[0].clientX;if(Math.abs(d)>50){d>0?lbNext():lbPrev();}},{passive:true});
+  lb.addEventListener('click',function(e){if(e.target===lb)closeLb();});
+})();
+
+/* Keyboard nav */
+document.addEventListener('keydown',function(e){
+  var lb=document.getElementById('lightbox');
+  if(lb&&lb.classList.contains('open')){
+    if(e.key==='ArrowRight')lbNext();
+    else if(e.key==='ArrowLeft')lbPrev();
+    else if(e.key==='Escape')closeLb();
+    return;
+  }
+  if(e.key==='Escape'){
+    ['blog1','blog2','blog3'].forEach(function(id){var el=document.getElementById(id);if(el)el.classList.remove('open');});
+    document.body.style.overflow='';
+  }
+});
+
+/* Back to top */
+function scrollToTop(){window.scrollTo({top:0,behavior:'smooth'});}
 </script>
+
+<!-- LIGHTBOX -->
+<div id="lightbox" role="dialog" aria-modal="true" aria-label="Portfolio image viewer">
+  <button class="lb-close" onclick="closeLb()" aria-label="Close">×</button>
+  <button class="lb-btn" onclick="lbPrev()" aria-label="Previous image">&#8249;</button>
+  <div class="lb-img-wrap"><img id="lightbox-img" src="" alt="Jenco Construction portfolio project"/></div>
+  <button class="lb-btn" onclick="lbNext()" aria-label="Next image">&#8250;</button>
+  <div class="lb-counter" id="lb-counter" aria-live="polite"></div>
+</div>
+
+<!-- BACK TO TOP -->
+<button id="back-to-top" onclick="scrollToTop()" aria-label="Back to top">
+  <svg width="14" height="14" viewBox="0 0 14 14" fill="none" aria-hidden="true">
+    <path d="M7 11V3M3 7l4-4 4 4" stroke="#C9A830" stroke-width="1.5" stroke-linecap="square"/>
+  </svg>
+</button>
 </body>
 </html>
