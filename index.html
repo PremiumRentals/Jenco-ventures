@@ -96,8 +96,8 @@ h2{font-family:'Cormorant Garamond','Palatino Linotype',Georgia,serif;font-size:
 @keyframes heroZoom{from{transform:scale(1.06)}to{transform:scale(1.0)}}
 #home{background:var(--bg);border-bottom:1px solid var(--border);position:relative;overflow:hidden}
 #home::before{content:'';position:absolute;inset:0;background:url('https://res.cloudinary.com/dvdzrafcn/image/upload/v1775068788/DSC02291_nqdkv3.webp') center/cover no-repeat;animation:heroZoom 14s ease-out both;z-index:0}
-#home::after{content:'';position:absolute;inset:0;background:linear-gradient(160deg,rgba(8,7,9,.91) 0%,rgba(8,7,9,.76) 50%,rgba(8,7,9,.93) 100%);pointer-events:none;z-index:0}
-.hero-inner{max-width:760px;margin:0 auto;text-align:center;padding:148px 32px 100px;position:relative;z-index:1}
+#home::after{content:'';position:absolute;inset:0;background:linear-gradient(110deg,rgba(8,7,9,.98) 0%,rgba(8,7,9,.88) 42%,rgba(8,7,9,.42) 100%);pointer-events:none;z-index:0}
+.hero-inner{max-width:1240px;margin:0 auto;text-align:left;padding:180px 80px 130px;position:relative;z-index:1}
 /* ── SCROLL INDICATOR ── */
 .scroll-indicator{position:absolute;bottom:32px;left:50%;transform:translateX(-50%);display:flex;flex-direction:column;align-items:center;gap:10px;z-index:1;cursor:pointer;background:none;border:none}
 .scroll-indicator span{font-size:9px;letter-spacing:3px;text-transform:uppercase;color:var(--g3);font-family:'DM Sans',sans-serif}
@@ -108,13 +108,14 @@ h2{font-family:'Cormorant Garamond','Palatino Linotype',Georgia,serif;font-size:
 .hero-badge{display:inline-flex;align-items:center;gap:8px;border:.5px solid var(--border-g);background:rgba(201,168,48,.06);padding:6px 20px;margin-bottom:28px}
 .hero-badge span{font-family:'DM Sans',sans-serif;font-size:9.5px;color:var(--gold);letter-spacing:2.5px;text-transform:uppercase}
 .hero-diamond{width:3px;height:3px;background:var(--gold);transform:rotate(45deg)}
-h1{font-family:'Cormorant Garamond','Palatino Linotype',Georgia,serif;font-size:clamp(52px,9vw,108px);font-weight:600;line-height:1.0;margin:0 0 22px;color:var(--white);letter-spacing:-1px}
+h1{font-family:'Cormorant Garamond','Palatino Linotype',Georgia,serif;font-size:clamp(78px,13vw,162px);font-weight:700;line-height:.88;margin:0 0 30px;color:var(--white);letter-spacing:-4px}
 h1 em{color:var(--gold);font-style:italic}
-.hero-rule{width:48px;height:1.5px;background:var(--gold);margin:0 auto 24px;opacity:.7}
+.h1-outline{-webkit-text-stroke:1.5px var(--white);color:transparent;display:block}
+.hero-rule{width:64px;height:1.5px;background:var(--gold);margin:0 0 26px;opacity:.7}
 .hero-sub{font-size:17px;color:var(--g1);margin:0 0 10px;line-height:1.65;font-family:'Cormorant Garamond',Georgia,serif;font-style:italic}
 .hero-loc{font-size:11px;color:var(--g2);margin:0 0 44px;letter-spacing:1px}
-.hero-btns{display:flex;gap:14px;justify-content:center;flex-wrap:wrap}
-.stats{display:flex;justify-content:center;flex-wrap:wrap;margin-top:56px;padding-top:36px;border-top:1px solid rgba(255,255,255,.07);position:relative;z-index:1}
+.hero-btns{display:flex;gap:14px;justify-content:flex-start;flex-wrap:wrap}
+.stats{display:flex;justify-content:flex-start;flex-wrap:wrap;margin-top:80px;padding-top:40px;border-top:1px solid rgba(255,255,255,.07);position:relative;z-index:1}
 .stat{text-align:center;padding:0 28px;border-right:1px solid rgba(255,255,255,.07)}
 .stat:last-child{border-right:none}
 .stat-n{font-family:'Cormorant Garamond',Georgia,serif;font-size:24px;font-weight:700;color:var(--gold)}
@@ -301,6 +302,19 @@ footer{background:#050408;border-top:1px solid rgba(201,168,48,.2);padding:56px 
 .reveal.visible{opacity:1;transform:none}
 .r1{transition-delay:.1s}.r2{transition-delay:.2s}.r3{transition-delay:.3s}.r4{transition-delay:.4s}
 
+/* ── GRAIN OVERLAY ── */
+body::before{content:'';position:fixed;inset:0;pointer-events:none;z-index:9997;
+  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='200' height='200'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.75' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='200' height='200' filter='url(%23n)'/%3E%3C/svg%3E");
+  background-size:200px 200px;opacity:.04;mix-blend-mode:screen}
+
+/* ── CUSTOM CURSOR ── */
+@media(pointer:fine){body,a,button,.photo-slot{cursor:none}}
+.cur-dot,.cur-ring{position:fixed;border-radius:50%;pointer-events:none;transform:translate(-50%,-50%);will-change:left,top;opacity:0}
+.cur-dot{width:5px;height:5px;background:var(--gold);z-index:10001;transition:opacity .3s}
+.cur-ring{width:34px;height:34px;border:.5px solid rgba(201,168,48,.5);z-index:10000;transition:width .22s,height .22s,border-color .22s,opacity .3s}
+.cur-ring.hovering{width:54px;height:54px;border-color:var(--gold)}
+body:not(.no-cursor) .cur-dot,body:not(.no-cursor) .cur-ring{opacity:1}
+
 /* ── RESPONSIVE ── */
 @media(max-width:1023px){
   .services-grid{grid-template-columns:1fr 1fr}
@@ -312,7 +326,7 @@ footer{background:#050408;border-top:1px solid rgba(201,168,48,.2);padding:56px 
   .nav-inner{padding:0 20px}
   .nav-links,.nav-divider{display:none}
   .hamburger{display:flex}
-  .hero-inner{padding:100px 20px 64px}
+  .hero-inner{padding:110px 24px 80px;text-align:left}
   h2{font-size:clamp(24px,6vw,34px)}
   .hero-sub{font-size:15px}
   #services,#why,#about,#portfolio,#blog,#contact{padding:64px 20px}
@@ -336,6 +350,8 @@ footer{background:#050408;border-top:1px solid rgba(201,168,48,.2);padding:56px 
 </style>
 </head>
 <body>
+<div class="cur-dot" aria-hidden="true"></div>
+<div class="cur-ring" aria-hidden="true"></div>
 
 <!-- NAV -->
 <header>
@@ -378,7 +394,7 @@ footer{background:#050408;border-top:1px solid rgba(201,168,48,.2);padding:56px 
 <section id="home">
   <div class="hero-inner">
     <div class="hero-badge"><div class="hero-diamond"></div><span>Licensed &amp; Insured General Contractor</span><div class="hero-diamond"></div></div>
-    <h1>Reliable<br><em>Solutions.</em></h1>
+    <h1><span class="h1-outline">Built</span><em>Different.</em></h1>
     <div class="hero-rule"></div>
     <p class="hero-sub">Nationwide Property Repair, Maintenance and Full Renovations for Short-Term Rentals</p>
     <p class="hero-loc">Coordinated from Meridian, Idaho — Servicing all 50 States, Hawaii &amp; U.S. Virgin Islands</p>
@@ -903,6 +919,29 @@ document.addEventListener('keydown',function(e){
 
 /* Back to top */
 function scrollToTop(){window.scrollTo({top:0,behavior:'smooth'});}
+
+/* Custom cursor */
+(function(){
+  if(!window.matchMedia('(pointer:fine)').matches)return;
+  var dot=document.querySelector('.cur-dot');
+  var ring=document.querySelector('.cur-ring');
+  if(!dot||!ring)return;
+  var mx=window.innerWidth/2,my=window.innerHeight/2,rx=mx,ry=my;
+  document.addEventListener('mousemove',function(e){
+    mx=e.clientX;my=e.clientY;
+    dot.style.left=mx+'px';dot.style.top=my+'px';
+  },{passive:true});
+  (function tick(){
+    rx+=(mx-rx)*.11;ry+=(my-ry)*.11;
+    ring.style.left=Math.round(rx*10)/10+'px';
+    ring.style.top=Math.round(ry*10)/10+'px';
+    requestAnimationFrame(tick);
+  })();
+  document.querySelectorAll('a,button,.photo-slot').forEach(function(el){
+    el.addEventListener('mouseenter',function(){ring.classList.add('hovering');});
+    el.addEventListener('mouseleave',function(){ring.classList.remove('hovering');});
+  });
+})();
 </script>
 
 <!-- LIGHTBOX -->
