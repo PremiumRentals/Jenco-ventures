@@ -238,6 +238,24 @@ footer{background:#050408;border-top:1px solid rgba(201,168,48,.2);padding:56px 
 .modal-cta{margin-top:40px;padding:24px 28px;background:var(--bg-3);border-left:2px solid var(--gold)}
 .modal-cta p{color:var(--white);font-size:14px;margin-bottom:12px;font-weight:500}
 
+/* ── PROCESS ── */
+#process{background:var(--bg-2);padding:96px 32px;border-bottom:1px solid var(--border)}
+.process-inner{max-width:960px;margin:0 auto}
+.process-steps{display:grid;grid-template-columns:1fr 52px 1fr 52px 1fr;align-items:start;margin-top:4px}
+.process-connector{display:flex;align-items:flex-start;padding-top:28px}
+.process-connector::after{content:'';display:block;width:100%;height:.5px;background:linear-gradient(90deg,var(--gold),rgba(201,168,48,.08));opacity:.45}
+.process-step{text-align:center;padding:0 8px}
+.process-num{font-family:'Cormorant Garamond',Georgia,serif;font-size:60px;font-weight:700;color:rgba(201,168,48,.08);line-height:1;margin-bottom:14px}
+.process-step h3{font-family:'Cormorant Garamond',Georgia,serif;font-size:18px;font-weight:600;color:var(--white);margin:0 0 10px}
+.process-step p{font-size:13px;color:var(--g1);line-height:1.85}
+@media(max-width:1023px){
+  .process-steps{grid-template-columns:1fr}
+  .process-connector{display:none}
+  .process-step{padding:24px 0;border-bottom:.5px solid var(--border);text-align:left}
+  .process-step:last-child{border-bottom:none}
+}
+@media(max-width:639px){#process{padding:64px 20px}}
+
 /* ── TRUST MARQUEE ── */
 #trust-strip{background:#0B0A0E;border-bottom:1px solid var(--border);overflow:hidden;padding:13px 0}
 @keyframes marqueeScroll{0%{transform:translateX(0)}100%{transform:translateX(-50%)}}
@@ -391,13 +409,42 @@ footer{background:#050408;border-top:1px solid rgba(201,168,48,.2);padding:56px 
   </div>
 </section>
 
+<!-- HOW IT WORKS -->
+<section id="process">
+  <div class="process-inner">
+    <div style="text-align:center;margin-bottom:56px" class="reveal">
+      <div class="sec-label center"><div class="sec-label-line"></div><span>How It Works</span><div class="sec-label-line"></div></div>
+      <h2>Simple. Fast. Done Right.</h2>
+    </div>
+    <div class="process-steps">
+      <div class="process-step reveal">
+        <div class="process-num">01</div>
+        <h3>Request a Quote</h3>
+        <p>Tell us about your property and what you need. We respond within 24 hours with a clear plan and pricing.</p>
+      </div>
+      <div class="process-connector" aria-hidden="true"></div>
+      <div class="process-step reveal r1">
+        <div class="process-num">02</div>
+        <h3>We Coordinate Everything</h3>
+        <p>Jenco handles all scheduling, sourcing, and project management. You stay informed without lifting a finger.</p>
+      </div>
+      <div class="process-connector" aria-hidden="true"></div>
+      <div class="process-step reveal r2">
+        <div class="process-num">03</div>
+        <h3>Property Back Online</h3>
+        <p>Work completed to spec — typically within 24–72 hours. Your listing stays live and earning 5-star reviews.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
 <!-- WHY JENCO -->
 <section id="why">
   <div class="why-flex">
-    <div style="flex:1;min-width:260px">
+    <div style="flex:1;min-width:260px" class="reveal">
       <div class="sec-label"><div class="sec-label-line"></div><span>Why Jenco Construction</span></div>
       <h2>When Every Day Matters, You Need a Pro</h2>
-      <p style="font-size:14px;color:#5C5448;line-height:1.85;margin-bottom:20px">Short-term rental problems don't wait for business hours. A broken HVAC, water damage, or a plumbing emergency means cancelled bookings and lost revenue. Jenco moves fast and does it right — big project or small.</p>
+      <p style="font-size:14px;color:var(--g1);line-height:1.85;margin-bottom:24px">Short-term rental problems don't wait for business hours. A broken HVAC, water damage, or a plumbing emergency means cancelled bookings and lost revenue. Jenco moves fast and does it right — big project or small.</p>
       <button class="btn-gold" onclick="go('contact')">Schedule a Consultation</button>
     </div>
     <div class="why-grid">
