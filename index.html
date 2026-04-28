@@ -175,12 +175,15 @@ h1 em{color:var(--gold);font-style:italic}
 
 /* ── PORTFOLIO ── */
 #portfolio{background:var(--bg);padding:96px 32px;border-bottom:1px solid var(--border)}
-.portfolio-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:3px}
-.photo-slot{position:relative;overflow:hidden;background:var(--bg-3);height:240px;cursor:pointer}
-.photo-slot img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transition:transform .5s cubic-bezier(.16,1,.3,1)}
-.photo-slot:hover img{transform:scale(1.06)}
+.portfolio-grid{display:grid;grid-template-columns:repeat(3,1fr);grid-auto-rows:260px;gap:4px}
+.portfolio-grid .photo-slot:nth-child(1){grid-column:span 2;grid-row:span 2}
+.portfolio-grid .photo-slot:nth-child(10){grid-column:span 2}
+.portfolio-grid .photo-slot:nth-child(15){grid-column:span 2}
+.photo-slot{position:relative;overflow:hidden;background:var(--bg-3);cursor:pointer}
+.photo-slot img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transition:transform .6s cubic-bezier(.16,1,.3,1)}
+.photo-slot:hover img{transform:scale(1.07)}
 .photo-slot::after{content:'';position:absolute;inset:0;background:rgba(201,168,48,0);transition:background .3s;pointer-events:none}
-.photo-slot:hover::after{background:rgba(201,168,48,.1)}
+.photo-slot:hover::after{background:rgba(201,168,48,.08)}
 
 /* ── BLOG ── */
 #blog{background:var(--bg-2);padding:96px 32px;border-bottom:1px solid var(--border)}
@@ -216,7 +219,11 @@ textarea.form-input{resize:vertical}
 .form-msg.err{color:#e05252}
 
 /* ── FOOTER ── */
-footer{background:#050408;border-top:1px solid rgba(201,168,48,.2);padding:56px 32px 24px}
+footer{background:#050408;border-top:1px solid rgba(201,168,48,.2);padding:0 32px 24px}
+.footer-brand-statement{padding:80px 0 64px;margin-bottom:0;border-bottom:1px solid rgba(255,255,255,.045);overflow:hidden}
+.fbs-line{display:block;font-family:'Cormorant Garamond',serif;font-size:clamp(44px,9.5vw,128px);font-weight:700;line-height:.93;letter-spacing:-3px}
+.fbs-outline{-webkit-text-stroke:1px rgba(201,168,48,.22);color:transparent}
+.fbs-solid{color:var(--gold)}
 .footer-inner{max-width:1240px;margin:0 auto}
 .footer-grid{display:flex;gap:40px;flex-wrap:wrap;margin-bottom:32px;padding-bottom:28px;border-bottom:1px solid rgba(255,255,255,.05)}
 .footer-brand{flex:2;min-width:200px}
@@ -275,6 +282,22 @@ footer{background:#050408;border-top:1px solid rgba(201,168,48,.2);padding:56px 
   .process-step:last-child{border-bottom:none}
 }
 @media(max-width:639px){#process{padding:64px 20px}}
+
+/* ── NUMBERS SECTION ── */
+#numbers{background:var(--bg);border-bottom:1px solid var(--border)}
+.numbers-grid{max-width:1240px;margin:0 auto;display:grid;grid-template-columns:repeat(4,1fr)}
+.num-item{padding:72px 40px;text-align:center;border-right:1px solid var(--border);position:relative;overflow:hidden}
+.num-item:last-child{border-right:none}
+.num-item::before{content:'';position:absolute;bottom:0;left:0;right:0;height:0;background:linear-gradient(transparent,rgba(201,168,48,.04));transition:height .4s}
+.num-item:hover::before{height:100%}
+.num-n{display:block;font-family:'Cormorant Garamond',serif;font-size:clamp(60px,9vw,110px);font-weight:700;color:var(--gold);line-height:1;letter-spacing:-2px}
+.num-l{display:block;font-family:'DM Sans',sans-serif;font-size:9px;color:var(--g2);letter-spacing:2.5px;text-transform:uppercase;margin-top:10px}
+@media(max-width:767px){
+  .numbers-grid{grid-template-columns:1fr 1fr}
+  .num-item{padding:44px 24px;border-right:none;border-bottom:1px solid var(--border)}
+  .num-item:nth-child(odd){border-right:1px solid var(--border)}
+  .num-item:last-child{border-bottom:none}
+}
 
 /* ── TRUST MARQUEE ── */
 #trust-strip{background:#0B0A0E;border-bottom:1px solid var(--border);overflow:hidden;padding:13px 0}
@@ -406,17 +429,21 @@ body:not(.no-cursor) .cur-dot,body:not(.no-cursor) .cur-ring{opacity:1}
       <button class="btn-gold" onclick="go('contact')">Get a Free Quote</button>
       <button class="btn-ghost" onclick="go('services')">View Services</button>
     </div>
-    <div class="stats">
-      <div class="stat"><div class="stat-n" id="sn-props">500+</div><div class="stat-l">Properties Served</div></div>
-      <div class="stat"><div class="stat-n" id="sn-states">All 50</div><div class="stat-l">States Covered</div></div>
-      <div class="stat"><div class="stat-n" id="sn-hours">24/7</div><div class="stat-l">Emergency</div></div>
-      <div class="stat"><div class="stat-n" id="sn-licensed">100%</div><div class="stat-l">Licensed</div></div>
-    </div>
   </div>
   <button class="scroll-indicator" onclick="go('services')" aria-label="Scroll to services">
     <div class="scroll-line"><div class="scroll-dot"></div></div>
     <span>Scroll</span>
   </button>
+</section>
+
+<!-- NUMBERS -->
+<section id="numbers">
+  <div class="numbers-grid">
+    <div class="num-item"><span class="num-n" id="sn-props">500+</span><span class="num-l">Properties Served</span></div>
+    <div class="num-item"><span class="num-n" id="sn-states">50</span><span class="num-l">States Covered</span></div>
+    <div class="num-item"><span class="num-n" id="sn-hours">24/7</span><span class="num-l">Emergency Response</span></div>
+    <div class="num-item"><span class="num-n" id="sn-licensed">100%</span><span class="num-l">Licensed &amp; Insured</span></div>
+  </div>
 </section>
 
 <!-- TRUST STRIP -->
@@ -674,7 +701,11 @@ body:not(.no-cursor) .cur-dot,body:not(.no-cursor) .cur-ring{opacity:1}
 <!-- FOOTER -->
 <footer>
   <div class="footer-inner">
-    <div class="footer-grid">
+    <div class="footer-brand-statement">
+      <span class="fbs-line fbs-outline">We Build</span>
+      <span class="fbs-line fbs-solid">What Others Won't.</span>
+    </div>
+    <div class="footer-grid" style="margin-top:48px">
       <div class="footer-brand">
         <div class="logo">
           <svg width="34" height="40" viewBox="0 0 44 52" fill="none" aria-hidden="true">
@@ -847,12 +878,12 @@ window.addEventListener('scroll',function(){
 
 /* Stats counter */
 (function(){
-  var statsEl=document.querySelector('.stats');
+  var statsEl=document.querySelector('#numbers');
   if(!statsEl||!window.IntersectionObserver)return;
   var done=false;
   var targets=[
     {id:'sn-props',val:500,suffix:'+'},
-    {id:'sn-states',val:50,pre:'All '},
+    {id:'sn-states',val:50,suffix:''},
     {id:'sn-hours',val:24,suffix:'/7'},
     {id:'sn-licensed',val:100,suffix:'%'}
   ];
