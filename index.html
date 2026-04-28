@@ -238,6 +238,21 @@ footer{background:#050408;border-top:1px solid rgba(201,168,48,.2);padding:56px 
 .modal-cta{margin-top:40px;padding:24px 28px;background:var(--bg-3);border-left:2px solid var(--gold)}
 .modal-cta p{color:var(--white);font-size:14px;margin-bottom:12px;font-weight:500}
 
+/* ── TESTIMONIALS ── */
+#testimonials{background:var(--bg);padding:96px 32px;border-bottom:1px solid var(--border)}
+.testimonials-wrap{max-width:1240px;margin:0 auto}
+.t-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:1px;background:var(--border);margin-top:48px}
+.t-card{background:var(--bg);padding:32px 28px;display:flex;flex-direction:column;transition:background .3s}
+.t-card:hover{background:rgba(255,255,255,.025)}
+.t-stars{color:var(--gold);letter-spacing:3px;font-size:12px;margin-bottom:16px}
+.t-quote{font-family:'Cormorant Garamond',Georgia,serif;font-style:italic;font-size:15px;color:var(--g1);line-height:1.8;flex:1;margin-bottom:22px}
+.t-author{display:flex;align-items:center;gap:12px;padding-top:18px;border-top:.5px solid var(--border)}
+.t-ini{width:34px;height:34px;min-width:34px;background:rgba(201,168,48,.08);border:.5px solid rgba(201,168,48,.3);display:flex;align-items:center;justify-content:center;font-size:10px;font-weight:600;color:var(--gold);letter-spacing:1px;font-family:'DM Sans',sans-serif}
+.t-name{font-size:12px;font-weight:600;color:var(--white);margin-bottom:2px}
+.t-role{font-size:10px;color:var(--g2)}
+@media(max-width:1023px){.t-grid{grid-template-columns:1fr 1fr}}
+@media(max-width:639px){.t-grid{grid-template-columns:1fr}#testimonials{padding:64px 20px}}
+
 /* ── PROCESS ── */
 #process{background:var(--bg-2);padding:96px 32px;border-bottom:1px solid var(--border)}
 .process-inner{max-width:960px;margin:0 auto}
@@ -456,24 +471,60 @@ footer{background:#050408;border-top:1px solid rgba(201,168,48,.2);padding:56px 
   </div>
 </section>
 
+<!-- TESTIMONIALS -->
+<section id="testimonials">
+  <div class="testimonials-wrap">
+    <div style="text-align:center" class="reveal">
+      <div class="sec-label center"><div class="sec-label-line"></div><span>Client Stories</span><div class="sec-label-line"></div></div>
+      <h2>What STR Owners Say</h2>
+    </div>
+    <div class="t-grid">
+      <div class="t-card reveal">
+        <div class="t-stars">★★★★★</div>
+        <p class="t-quote">"Jenco responded to a burst pipe at my Maui property at midnight. By morning, repairs were underway and my guests were taken care of. This team saved a 5-star rating I thought was gone."</p>
+        <div class="t-author">
+          <div class="t-ini">SM</div>
+          <div><div class="t-name">Sarah M.</div><div class="t-role">Property Manager · 14 Units · Hawaii</div></div>
+        </div>
+      </div>
+      <div class="t-card reveal r1">
+        <div class="t-stars">★★★★★</div>
+        <p class="t-quote">"I've used four different contractors for my ski cabin. Nobody comes close to Jenco's speed and communication. Every repair is done right the first time — no callbacks, no excuses."</p>
+        <div class="t-author">
+          <div class="t-ini">DR</div>
+          <div><div class="t-name">David R.</div><div class="t-role">Airbnb Superhost · Breckenridge, CO</div></div>
+        </div>
+      </div>
+      <div class="t-card reveal r2">
+        <div class="t-stars">★★★★★</div>
+        <p class="t-quote">"They turned an empty property into a fully furnished, guest-ready listing in under two weeks. The photos looked incredible and I was booked within 48 hours. Absolutely incredible team."</p>
+        <div class="t-author">
+          <div class="t-ini">JK</div>
+          <div><div class="t-name">Jennifer K.</div><div class="t-role">STR Investor · Nashville, TN</div></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
 <!-- ABOUT -->
 <section id="about">
   <div class="about-flex">
-    <div class="about-left">
+    <div class="about-left reveal">
       <div class="office-photo">
-        <img src="https://res.cloudinary.com/dvdzrafcn/image/upload/v1775068788/preview_1_dq6fyx.webp" alt="Jenco Construction Office" onerror="this.style.display='none'"/>
+        <img src="https://res.cloudinary.com/dvdzrafcn/image/upload/v1775068788/preview_1_dq6fyx.webp" alt="Jenco Construction headquarters in Meridian, Idaho" loading="lazy" onerror="this.style.display='none'"/>
         <div class="office-caption"><h5>Jenco Construction HQ</h5><p>3140 W Belltower Dr · Meridian, ID</p></div>
       </div>
       <div class="contact-card">
         <div class="contact-divider"></div>
-        <div class="contact-item"><div class="contact-lbl">PHONE</div><div class="contact-val">208-203-7460</div></div>
-        <div class="contact-item"><div class="contact-lbl">EMAIL</div><div class="contact-val">kjensen@jencoventures.com</div></div>
+        <div class="contact-item"><div class="contact-lbl">PHONE</div><div class="contact-val"><a href="tel:2082037460">208-203-7460</a></div></div>
+        <div class="contact-item"><div class="contact-lbl">EMAIL</div><div class="contact-val"><a href="mailto:kjensen@jencoventures.com">kjensen@jencoventures.com</a></div></div>
         <div class="contact-item"><div class="contact-lbl">ADDRESS</div><div class="contact-val">3140 W Belltower Dr. Suite 100&#10;Meridian, ID 83646</div></div>
         <div class="contact-item"><div class="contact-lbl">SERVICE AREA</div><div class="contact-val">United States, Hawaii &amp; U.S. Virgin Islands</div></div>
-        <div class="emergency-box"><p>24/7 Emergency Response</p><span>Call 208-203-7460</span></div>
+        <div class="emergency-box"><p>24/7 Emergency Response</p><span><a href="tel:2082037460">Call 208-203-7460</a></span></div>
       </div>
     </div>
-    <div class="about-right">
+    <div class="about-right reveal r1">
       <div class="sec-label"><div class="sec-label-line"></div><span>About Us</span></div>
       <h2>Built for the Short-Term Rental Industry</h2>
       <p>Jenco Construction was founded with one mission: to give short-term rental property owners and managers a reliable construction and maintenance partner they can count on, from coast to coast. We understand that when something breaks in your rental, you cannot afford to wait.</p>
@@ -491,39 +542,39 @@ footer{background:#050408;border-top:1px solid rgba(201,168,48,.2);padding:56px 
 
 <!-- PORTFOLIO -->
 <section id="portfolio">
-  <div style="max-width:1200px;margin:0 auto">
-    <div style="margin-bottom:36px;max-width:580px">
+  <div style="max-width:1240px;margin:0 auto">
+    <div style="margin-bottom:48px;max-width:580px" class="reveal">
       <div class="sec-label"><div class="sec-label-line"></div><span>Our Work</span></div>
       <h2>Properties We've Transformed</h2>
-      <p style="font-size:14px;color:#5C5448;line-height:1.8">From luxury Hawaii retreats to fully designed STR setups — a look at the level of work Jenco brings to every project.</p>
+      <p style="font-size:14px;color:var(--g1);line-height:1.8">From luxury Hawaii retreats to fully designed STR setups — a look at the level of work Jenco brings to every project.</p>
     </div>
     <div class="portfolio-grid">
-      <div class="photo-slot"><img src="https://res.cloudinary.com/dvdzrafcn/image/upload/v1775068788/preview_18_mhgetv.webp" onerror="this.style.display='none'" alt=""/></div>
-      <div class="photo-slot"><img src="https://res.cloudinary.com/dvdzrafcn/image/upload/v1775068788/preview_4_lqaq0u.webp" onerror="this.style.display='none'" alt=""/></div>
-      <div class="photo-slot"><img src="https://res.cloudinary.com/dvdzrafcn/image/upload/v1775068788/preview_5_wsmykv.webp" onerror="this.style.display='none'" alt=""/></div>
-      <div class="photo-slot"><img src="https://res.cloudinary.com/dvdzrafcn/image/upload/v1775068788/preview_12_wapgrz.webp" onerror="this.style.display='none'" alt=""/></div>
-      <div class="photo-slot"><img src="https://res.cloudinary.com/dvdzrafcn/image/upload/v1775068788/preview_6_q7yjzx.webp" onerror="this.style.display='none'" alt=""/></div>
-      <div class="photo-slot"><img src="https://res.cloudinary.com/dvdzrafcn/image/upload/v1775068788/preview_9_d4ptmb.webp" onerror="this.style.display='none'" alt=""/></div>
-      <div class="photo-slot"><img src="https://res.cloudinary.com/dvdzrafcn/image/upload/v1775068788/preview_11_nknoeo.webp" onerror="this.style.display='none'" alt=""/></div>
-      <div class="photo-slot"><img src="https://res.cloudinary.com/dvdzrafcn/image/upload/v1775068788/preview_13_ujzyjg.webp" onerror="this.style.display='none'" alt=""/></div>
-      <div class="photo-slot"><img src="https://res.cloudinary.com/dvdzrafcn/image/upload/v1775068788/preview_10_niztfo.webp" onerror="this.style.display='none'" alt=""/></div>
-      <div class="photo-slot"><img src="https://res.cloudinary.com/dvdzrafcn/image/upload/v1775068788/preview_14_xhldfq.webp" onerror="this.style.display='none'" alt=""/></div>
-      <div class="photo-slot"><img src="https://res.cloudinary.com/dvdzrafcn/image/upload/v1775068788/preview_15_vwvbrs.webp" onerror="this.style.display='none'" alt=""/></div>
-      <div class="photo-slot"><img src="https://res.cloudinary.com/dvdzrafcn/image/upload/v1775068788/preview_19_yfnruv.webp" onerror="this.style.display='none'" alt=""/></div>
-      <div class="photo-slot"><img src="https://res.cloudinary.com/dvdzrafcn/image/upload/v1775068788/preview_16_qg3pde.webp" onerror="this.style.display='none'" alt=""/></div>
-      <div class="photo-slot"><img src="https://res.cloudinary.com/dvdzrafcn/image/upload/v1775068788/preview_17_fqjbh4.webp" onerror="this.style.display='none'" alt=""/></div>
-      <div class="photo-slot"><img src="https://res.cloudinary.com/dvdzrafcn/image/upload/v1775068788/preview_mxlqgh.webp" onerror="this.style.display='none'" alt=""/></div>
-      <div class="photo-slot"><img src="https://res.cloudinary.com/dvdzrafcn/image/upload/v1775068788/DSC01984_olwvo3.webp" onerror="this.style.display='none'" alt=""/></div>
-      <div class="photo-slot"><img src="https://res.cloudinary.com/dvdzrafcn/image/upload/v1775068788/DSC02291_nqdkv3.webp" onerror="this.style.display='none'" alt=""/></div>
-      <div class="photo-slot"><img src="https://res.cloudinary.com/dvdzrafcn/image/upload/v1775068788/preview_3_vvjjbx.webp" onerror="this.style.display='none'" alt=""/></div>
+      <div class="photo-slot"><img src="https://res.cloudinary.com/dvdzrafcn/image/upload/v1775068788/preview_18_mhgetv.webp" loading="lazy" onerror="this.style.display='none'" alt=""/></div>
+      <div class="photo-slot"><img src="https://res.cloudinary.com/dvdzrafcn/image/upload/v1775068788/preview_4_lqaq0u.webp" loading="lazy" onerror="this.style.display='none'" alt=""/></div>
+      <div class="photo-slot"><img src="https://res.cloudinary.com/dvdzrafcn/image/upload/v1775068788/preview_5_wsmykv.webp" loading="lazy" onerror="this.style.display='none'" alt=""/></div>
+      <div class="photo-slot"><img src="https://res.cloudinary.com/dvdzrafcn/image/upload/v1775068788/preview_12_wapgrz.webp" loading="lazy" onerror="this.style.display='none'" alt=""/></div>
+      <div class="photo-slot"><img src="https://res.cloudinary.com/dvdzrafcn/image/upload/v1775068788/preview_6_q7yjzx.webp" loading="lazy" onerror="this.style.display='none'" alt=""/></div>
+      <div class="photo-slot"><img src="https://res.cloudinary.com/dvdzrafcn/image/upload/v1775068788/preview_9_d4ptmb.webp" loading="lazy" onerror="this.style.display='none'" alt=""/></div>
+      <div class="photo-slot"><img src="https://res.cloudinary.com/dvdzrafcn/image/upload/v1775068788/preview_11_nknoeo.webp" loading="lazy" onerror="this.style.display='none'" alt=""/></div>
+      <div class="photo-slot"><img src="https://res.cloudinary.com/dvdzrafcn/image/upload/v1775068788/preview_13_ujzyjg.webp" loading="lazy" onerror="this.style.display='none'" alt=""/></div>
+      <div class="photo-slot"><img src="https://res.cloudinary.com/dvdzrafcn/image/upload/v1775068788/preview_10_niztfo.webp" loading="lazy" onerror="this.style.display='none'" alt=""/></div>
+      <div class="photo-slot"><img src="https://res.cloudinary.com/dvdzrafcn/image/upload/v1775068788/preview_14_xhldfq.webp" loading="lazy" onerror="this.style.display='none'" alt=""/></div>
+      <div class="photo-slot"><img src="https://res.cloudinary.com/dvdzrafcn/image/upload/v1775068788/preview_15_vwvbrs.webp" loading="lazy" onerror="this.style.display='none'" alt=""/></div>
+      <div class="photo-slot"><img src="https://res.cloudinary.com/dvdzrafcn/image/upload/v1775068788/preview_19_yfnruv.webp" loading="lazy" onerror="this.style.display='none'" alt=""/></div>
+      <div class="photo-slot"><img src="https://res.cloudinary.com/dvdzrafcn/image/upload/v1775068788/preview_16_qg3pde.webp" loading="lazy" onerror="this.style.display='none'" alt=""/></div>
+      <div class="photo-slot"><img src="https://res.cloudinary.com/dvdzrafcn/image/upload/v1775068788/preview_17_fqjbh4.webp" loading="lazy" onerror="this.style.display='none'" alt=""/></div>
+      <div class="photo-slot"><img src="https://res.cloudinary.com/dvdzrafcn/image/upload/v1775068788/preview_mxlqgh.webp" loading="lazy" onerror="this.style.display='none'" alt=""/></div>
+      <div class="photo-slot"><img src="https://res.cloudinary.com/dvdzrafcn/image/upload/v1775068788/DSC01984_olwvo3.webp" loading="lazy" onerror="this.style.display='none'" alt=""/></div>
+      <div class="photo-slot"><img src="https://res.cloudinary.com/dvdzrafcn/image/upload/v1775068788/DSC02291_nqdkv3.webp" loading="lazy" onerror="this.style.display='none'" alt=""/></div>
+      <div class="photo-slot"><img src="https://res.cloudinary.com/dvdzrafcn/image/upload/v1775068788/preview_3_vvjjbx.webp" loading="lazy" onerror="this.style.display='none'" alt=""/></div>
     </div>
   </div>
 </section>
 
 <!-- BLOG -->
 <section id="blog">
-  <div style="max-width:1200px;margin:0 auto">
-    <div style="text-align:center">
+  <div style="max-width:1240px;margin:0 auto">
+    <div style="text-align:center" class="reveal">
       <div class="sec-label center"><div class="sec-label-line"></div><span>STR Insights</span><div class="sec-label-line"></div></div>
       <h2>From the Jenco Blog</h2>
     </div>
@@ -541,15 +592,15 @@ footer{background:#050408;border-top:1px solid rgba(201,168,48,.2);padding:56px 
     <div style="text-align:center;margin-bottom:40px">
       <div class="sec-label center"><div class="sec-label-line"></div><span>Get In Touch</span><div class="sec-label-line"></div></div>
       <h2>Ready to Protect Your Investment?</h2>
-      <p style="font-size:14px;color:#5C5448;max-width:460px;margin:0 auto;line-height:1.8">Tell us about your property and what you need. We'll respond within 24 hours with a plan and a quote.</p>
+      <p style="font-size:14px;color:var(--g1);max-width:460px;margin:0 auto;line-height:1.8">Tell us about your property and what you need. We'll respond within 24 hours with a plan and a quote.</p>
     </div>
     <div class="contact-flex">
       <div class="contact-info">
-        <div class="contact-item"><div class="contact-lbl">PHONE</div><div class="contact-val">208-203-7460</div></div>
-        <div class="contact-item"><div class="contact-lbl">EMAIL</div><div class="contact-val">kjensen@jencoventures.com</div></div>
+        <div class="contact-item"><div class="contact-lbl">PHONE</div><div class="contact-val"><a href="tel:2082037460">208-203-7460</a></div></div>
+        <div class="contact-item"><div class="contact-lbl">EMAIL</div><div class="contact-val"><a href="mailto:kjensen@jencoventures.com">kjensen@jencoventures.com</a></div></div>
         <div class="contact-item"><div class="contact-lbl">ADDRESS</div><div class="contact-val">3140 W Belltower Dr. Suite 100&#10;Meridian, ID 83646</div></div>
         <div class="contact-item"><div class="contact-lbl">WEBSITE</div><div class="contact-val">jencoventures.com</div></div>
-        <div class="emergency-box"><p>24/7 Emergency Line</p><span>Call 208-203-7460</span></div>
+        <div class="emergency-box"><p>24/7 Emergency Line</p><span><a href="tel:2082037460">Call 208-203-7460</a></span></div>
       </div>
       <div class="contact-form" id="contactForm">
         <div class="form-row">
