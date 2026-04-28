@@ -238,6 +238,13 @@ footer{background:#050408;border-top:1px solid rgba(201,168,48,.2);padding:56px 
 .modal-cta{margin-top:40px;padding:24px 28px;background:var(--bg-3);border-left:2px solid var(--gold)}
 .modal-cta p{color:var(--white);font-size:14px;margin-bottom:12px;font-weight:500}
 
+/* ── TRUST MARQUEE ── */
+#trust-strip{background:#0B0A0E;border-bottom:1px solid var(--border);overflow:hidden;padding:13px 0}
+@keyframes marqueeScroll{0%{transform:translateX(0)}100%{transform:translateX(-50%)}}
+.marquee-track{display:flex;align-items:center;white-space:nowrap;animation:marqueeScroll 36s linear infinite;width:max-content}
+.m-item{font-family:'DM Sans',sans-serif;font-size:10px;letter-spacing:2px;color:var(--g2);text-transform:uppercase;padding:0 24px}
+.m-sep{color:var(--gold);font-size:8px;opacity:.6;padding:0 2px}
+
 /* ── SCROLL REVEAL ── */
 .reveal{opacity:0;transform:translateY(18px);transition:opacity .65s ease,transform .65s ease}
 .reveal.visible{opacity:1;transform:none}
@@ -341,13 +348,35 @@ footer{background:#050408;border-top:1px solid rgba(201,168,48,.2);padding:56px 
   </button>
 </section>
 
+<!-- TRUST STRIP -->
+<div id="trust-strip" aria-hidden="true">
+  <div class="marquee-track">
+    <span class="m-item">Licensed General Contractor</span><span class="m-sep">◆</span>
+    <span class="m-item">Fully Insured</span><span class="m-sep">◆</span>
+    <span class="m-item">500+ Properties Served</span><span class="m-sep">◆</span>
+    <span class="m-item">All 50 States + USVI</span><span class="m-sep">◆</span>
+    <span class="m-item">24/7 Emergency Response</span><span class="m-sep">◆</span>
+    <span class="m-item">Fast Turnaround Guaranteed</span><span class="m-sep">◆</span>
+    <span class="m-item">STR Specialists</span><span class="m-sep">◆</span>
+    <span class="m-item">Meridian, Idaho — Nationwide</span><span class="m-sep">◆</span>
+    <span class="m-item">Licensed General Contractor</span><span class="m-sep">◆</span>
+    <span class="m-item">Fully Insured</span><span class="m-sep">◆</span>
+    <span class="m-item">500+ Properties Served</span><span class="m-sep">◆</span>
+    <span class="m-item">All 50 States + USVI</span><span class="m-sep">◆</span>
+    <span class="m-item">24/7 Emergency Response</span><span class="m-sep">◆</span>
+    <span class="m-item">Fast Turnaround Guaranteed</span><span class="m-sep">◆</span>
+    <span class="m-item">STR Specialists</span><span class="m-sep">◆</span>
+    <span class="m-item">Meridian, Idaho — Nationwide</span><span class="m-sep">◆</span>
+  </div>
+</div>
+
 <!-- SERVICES -->
 <section id="services">
-  <div style="max-width:1200px;margin:0 auto">
-    <div style="margin-bottom:36px;max-width:580px">
+  <div style="max-width:1240px;margin:0 auto">
+    <div style="margin-bottom:48px;max-width:580px" class="reveal">
       <div class="sec-label"><div class="sec-label-line"></div><span>What We Do</span></div>
       <h2>Full-Spectrum STR Property Services</h2>
-      <p style="font-size:14px;color:#5C5448;line-height:1.8">From emergency repairs to full property setups — the team that keeps short-term rentals running, earning, and impressing guests every day.</p>
+      <p style="font-size:14px;color:var(--g1);line-height:1.8">From emergency repairs to full property setups — the team that keeps short-term rentals running, earning, and impressing guests every day.</p>
     </div>
     <div class="services-grid">
       <div class="service-card"><div class="service-bar"></div><h3>Damage Repairs</h3><p>From minor fixes to major restoration — we efficiently handle damage repairs to get your property back to five-star condition fast.</p><button class="service-link" onclick="go('contact')">Get in touch →</button></div>
