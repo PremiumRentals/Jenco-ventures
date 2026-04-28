@@ -96,8 +96,8 @@ h2{font-family:'Cormorant Garamond','Palatino Linotype',Georgia,serif;font-size:
 @keyframes heroZoom{from{transform:scale(1.06)}to{transform:scale(1.0)}}
 #home{background:var(--bg);border-bottom:1px solid var(--border);position:relative;overflow:hidden}
 #home::before{content:'';position:absolute;inset:0;background:url('https://res.cloudinary.com/dvdzrafcn/image/upload/v1775068788/DSC02291_nqdkv3.webp') center/cover no-repeat;animation:heroZoom 14s ease-out both;z-index:0}
-#home::after{content:'';position:absolute;inset:0;background:linear-gradient(160deg,rgba(8,7,9,.91) 0%,rgba(8,7,9,.76) 50%,rgba(8,7,9,.93) 100%);pointer-events:none;z-index:0}
-.hero-inner{max-width:760px;margin:0 auto;text-align:center;padding:148px 32px 100px;position:relative;z-index:1}
+#home::after{content:'';position:absolute;inset:0;background:linear-gradient(110deg,rgba(8,7,9,.98) 0%,rgba(8,7,9,.88) 42%,rgba(8,7,9,.42) 100%);pointer-events:none;z-index:0}
+.hero-inner{max-width:1240px;margin:0 auto;text-align:left;padding:180px 80px 130px;position:relative;z-index:1}
 /* ── SCROLL INDICATOR ── */
 .scroll-indicator{position:absolute;bottom:32px;left:50%;transform:translateX(-50%);display:flex;flex-direction:column;align-items:center;gap:10px;z-index:1;cursor:pointer;background:none;border:none}
 .scroll-indicator span{font-size:9px;letter-spacing:3px;text-transform:uppercase;color:var(--g3);font-family:'DM Sans',sans-serif}
@@ -108,13 +108,14 @@ h2{font-family:'Cormorant Garamond','Palatino Linotype',Georgia,serif;font-size:
 .hero-badge{display:inline-flex;align-items:center;gap:8px;border:.5px solid var(--border-g);background:rgba(201,168,48,.06);padding:6px 20px;margin-bottom:28px}
 .hero-badge span{font-family:'DM Sans',sans-serif;font-size:9.5px;color:var(--gold);letter-spacing:2.5px;text-transform:uppercase}
 .hero-diamond{width:3px;height:3px;background:var(--gold);transform:rotate(45deg)}
-h1{font-family:'Cormorant Garamond','Palatino Linotype',Georgia,serif;font-size:clamp(52px,9vw,108px);font-weight:600;line-height:1.0;margin:0 0 22px;color:var(--white);letter-spacing:-1px}
+h1{font-family:'Cormorant Garamond','Palatino Linotype',Georgia,serif;font-size:clamp(78px,13vw,162px);font-weight:700;line-height:.88;margin:0 0 30px;color:var(--white);letter-spacing:-4px}
 h1 em{color:var(--gold);font-style:italic}
-.hero-rule{width:48px;height:1.5px;background:var(--gold);margin:0 auto 24px;opacity:.7}
+.h1-outline{-webkit-text-stroke:1.5px var(--white);color:transparent;display:block}
+.hero-rule{width:64px;height:1.5px;background:var(--gold);margin:0 0 26px;opacity:.7}
 .hero-sub{font-size:17px;color:var(--g1);margin:0 0 10px;line-height:1.65;font-family:'Cormorant Garamond',Georgia,serif;font-style:italic}
 .hero-loc{font-size:11px;color:var(--g2);margin:0 0 44px;letter-spacing:1px}
-.hero-btns{display:flex;gap:14px;justify-content:center;flex-wrap:wrap}
-.stats{display:flex;justify-content:center;flex-wrap:wrap;margin-top:56px;padding-top:36px;border-top:1px solid rgba(255,255,255,.07);position:relative;z-index:1}
+.hero-btns{display:flex;gap:14px;justify-content:flex-start;flex-wrap:wrap}
+.stats{display:flex;justify-content:flex-start;flex-wrap:wrap;margin-top:80px;padding-top:40px;border-top:1px solid rgba(255,255,255,.07);position:relative;z-index:1}
 .stat{text-align:center;padding:0 28px;border-right:1px solid rgba(255,255,255,.07)}
 .stat:last-child{border-right:none}
 .stat-n{font-family:'Cormorant Garamond',Georgia,serif;font-size:24px;font-weight:700;color:var(--gold)}
@@ -122,16 +123,20 @@ h1 em{color:var(--gold);font-style:italic}
 
 /* ── SERVICES ── */
 #services{background:var(--bg-2);padding:96px 32px;border-bottom:1px solid var(--border)}
-.services-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:1px;background:var(--border)}
-.service-card{background:var(--bg-2);padding:28px 24px;position:relative;overflow:hidden;transition:background .3s}
-.service-card::before{content:'';position:absolute;top:0;left:0;right:0;height:1.5px;background:var(--gold);transform:scaleX(0);transform-origin:left;transition:transform .4s cubic-bezier(.16,1,.3,1)}
-.service-card:hover::before{transform:scaleX(1)}
-.service-card:hover{background:rgba(255,255,255,.032)}
-.service-bar{width:3px;height:18px;background:var(--gold);margin-bottom:14px;opacity:.55}
-.service-card h3{font-family:'Cormorant Garamond',Georgia,serif;font-size:17px;font-weight:600;color:var(--white);margin:0 0 10px}
-.service-card p{color:var(--g1);font-size:13px;line-height:1.8;margin:0 0 16px}
-.service-link{background:none;border:none;color:rgba(201,168,48,.65);font-size:10px;cursor:pointer;padding:0;letter-spacing:2px;text-transform:uppercase;font-family:'DM Sans',sans-serif;transition:color .2s}
-.service-link:hover{color:var(--gold)}
+.services-hd{display:flex;justify-content:space-between;align-items:flex-end;flex-wrap:wrap;gap:24px;margin-bottom:56px}
+.services-hd h2{margin-bottom:0}
+.services-hd-sub{font-size:14px;color:var(--g1);line-height:1.85;max-width:340px;flex-shrink:0}
+.service-rows{border-top:.5px solid var(--border)}
+.service-row{display:flex;align-items:center;gap:32px;padding:24px 0;border-bottom:.5px solid var(--border);transition:background .2s;cursor:pointer}
+.service-row:hover{background:linear-gradient(90deg,rgba(201,168,48,.045) 0%,transparent 70%)}
+.sr-num{font-family:'DM Sans',sans-serif;font-size:10px;letter-spacing:2px;color:rgba(201,168,48,.3);min-width:38px;flex-shrink:0}
+.sr-name{font-family:'Cormorant Garamond',Georgia,serif;font-size:clamp(22px,3vw,36px);font-weight:600;color:var(--white);flex:1;line-height:1.1;transition:color .25s}
+.sr-desc{font-size:12px;color:var(--g2);max-width:300px;line-height:1.75;opacity:0;transform:translateX(8px);transition:opacity .28s,transform .28s;flex-shrink:0;display:none}
+.sr-arrow{font-size:20px;color:rgba(201,168,48,.3);transition:color .25s,transform .25s;flex-shrink:0;line-height:1}
+.service-row:hover .sr-name{color:var(--gold)}
+.service-row:hover .sr-arrow{color:var(--gold);transform:translate(4px,-4px)}
+@media(min-width:900px){.sr-desc{display:block}}
+.service-row:hover .sr-desc{opacity:1;transform:none}
 
 /* ── WHY ── */
 #why{background:var(--bg);padding:96px 32px;border-bottom:1px solid var(--border)}
@@ -170,12 +175,15 @@ h1 em{color:var(--gold);font-style:italic}
 
 /* ── PORTFOLIO ── */
 #portfolio{background:var(--bg);padding:96px 32px;border-bottom:1px solid var(--border)}
-.portfolio-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:3px}
-.photo-slot{position:relative;overflow:hidden;background:var(--bg-3);height:240px;cursor:pointer}
-.photo-slot img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transition:transform .5s cubic-bezier(.16,1,.3,1)}
-.photo-slot:hover img{transform:scale(1.06)}
+.portfolio-grid{display:grid;grid-template-columns:repeat(3,1fr);grid-auto-rows:260px;gap:4px}
+.portfolio-grid .photo-slot:nth-child(1){grid-column:span 2;grid-row:span 2}
+.portfolio-grid .photo-slot:nth-child(10){grid-column:span 2}
+.portfolio-grid .photo-slot:nth-child(15){grid-column:span 2}
+.photo-slot{position:relative;overflow:hidden;background:var(--bg-3);cursor:pointer}
+.photo-slot img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transition:transform .6s cubic-bezier(.16,1,.3,1)}
+.photo-slot:hover img{transform:scale(1.07)}
 .photo-slot::after{content:'';position:absolute;inset:0;background:rgba(201,168,48,0);transition:background .3s;pointer-events:none}
-.photo-slot:hover::after{background:rgba(201,168,48,.1)}
+.photo-slot:hover::after{background:rgba(201,168,48,.08)}
 
 /* ── BLOG ── */
 #blog{background:var(--bg-2);padding:96px 32px;border-bottom:1px solid var(--border)}
@@ -211,7 +219,11 @@ textarea.form-input{resize:vertical}
 .form-msg.err{color:#e05252}
 
 /* ── FOOTER ── */
-footer{background:#050408;border-top:1px solid rgba(201,168,48,.2);padding:56px 32px 24px}
+footer{background:#050408;border-top:1px solid rgba(201,168,48,.2);padding:0 32px 24px}
+.footer-brand-statement{padding:80px 0 64px;margin-bottom:0;border-bottom:1px solid rgba(255,255,255,.045);overflow:hidden}
+.fbs-line{display:block;font-family:'Cormorant Garamond',serif;font-size:clamp(44px,9.5vw,128px);font-weight:700;line-height:.93;letter-spacing:-3px}
+.fbs-outline{-webkit-text-stroke:1px rgba(201,168,48,.22);color:transparent}
+.fbs-solid{color:var(--gold)}
 .footer-inner{max-width:1240px;margin:0 auto}
 .footer-grid{display:flex;gap:40px;flex-wrap:wrap;margin-bottom:32px;padding-bottom:28px;border-bottom:1px solid rgba(255,255,255,.05)}
 .footer-brand{flex:2;min-width:200px}
@@ -271,6 +283,22 @@ footer{background:#050408;border-top:1px solid rgba(201,168,48,.2);padding:56px 
 }
 @media(max-width:639px){#process{padding:64px 20px}}
 
+/* ── NUMBERS SECTION ── */
+#numbers{background:var(--bg);border-bottom:1px solid var(--border)}
+.numbers-grid{max-width:1240px;margin:0 auto;display:grid;grid-template-columns:repeat(4,1fr)}
+.num-item{padding:72px 40px;text-align:center;border-right:1px solid var(--border);position:relative;overflow:hidden}
+.num-item:last-child{border-right:none}
+.num-item::before{content:'';position:absolute;bottom:0;left:0;right:0;height:0;background:linear-gradient(transparent,rgba(201,168,48,.04));transition:height .4s}
+.num-item:hover::before{height:100%}
+.num-n{display:block;font-family:'Cormorant Garamond',serif;font-size:clamp(60px,9vw,110px);font-weight:700;color:var(--gold);line-height:1;letter-spacing:-2px}
+.num-l{display:block;font-family:'DM Sans',sans-serif;font-size:9px;color:var(--g2);letter-spacing:2.5px;text-transform:uppercase;margin-top:10px}
+@media(max-width:767px){
+  .numbers-grid{grid-template-columns:1fr 1fr}
+  .num-item{padding:44px 24px;border-right:none;border-bottom:1px solid var(--border)}
+  .num-item:nth-child(odd){border-right:1px solid var(--border)}
+  .num-item:last-child{border-bottom:none}
+}
+
 /* ── TRUST MARQUEE ── */
 #trust-strip{background:#0B0A0E;border-bottom:1px solid var(--border);overflow:hidden;padding:13px 0}
 @keyframes marqueeScroll{0%{transform:translateX(0)}100%{transform:translateX(-50%)}}
@@ -301,9 +329,21 @@ footer{background:#050408;border-top:1px solid rgba(201,168,48,.2);padding:56px 
 .reveal.visible{opacity:1;transform:none}
 .r1{transition-delay:.1s}.r2{transition-delay:.2s}.r3{transition-delay:.3s}.r4{transition-delay:.4s}
 
+/* ── GRAIN OVERLAY ── */
+body::before{content:'';position:fixed;inset:0;pointer-events:none;z-index:9997;
+  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='200' height='200'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.75' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='200' height='200' filter='url(%23n)'/%3E%3C/svg%3E");
+  background-size:200px 200px;opacity:.04;mix-blend-mode:screen}
+
+/* ── CUSTOM CURSOR ── */
+@media(pointer:fine){body,a,button,.photo-slot{cursor:none}}
+.cur-dot,.cur-ring{position:fixed;border-radius:50%;pointer-events:none;transform:translate(-50%,-50%);will-change:left,top;opacity:0}
+.cur-dot{width:5px;height:5px;background:var(--gold);z-index:10001;transition:opacity .3s}
+.cur-ring{width:34px;height:34px;border:.5px solid rgba(201,168,48,.5);z-index:10000;transition:width .22s,height .22s,border-color .22s,opacity .3s}
+.cur-ring.hovering{width:54px;height:54px;border-color:var(--gold)}
+body:not(.no-cursor) .cur-dot,body:not(.no-cursor) .cur-ring{opacity:1}
+
 /* ── RESPONSIVE ── */
 @media(max-width:1023px){
-  .services-grid{grid-template-columns:1fr 1fr}
   .portfolio-grid{grid-template-columns:1fr 1fr}
   .blog-grid{grid-template-columns:1fr 1fr}
   .why-flex{gap:36px}
@@ -312,11 +352,12 @@ footer{background:#050408;border-top:1px solid rgba(201,168,48,.2);padding:56px 
   .nav-inner{padding:0 20px}
   .nav-links,.nav-divider{display:none}
   .hamburger{display:flex}
-  .hero-inner{padding:100px 20px 64px}
+  .hero-inner{padding:110px 24px 80px;text-align:left}
   h2{font-size:clamp(24px,6vw,34px)}
   .hero-sub{font-size:15px}
   #services,#why,#about,#portfolio,#blog,#contact{padding:64px 20px}
-  .services-grid{grid-template-columns:1fr}
+  .service-row{gap:14px;padding:18px 0}
+  .sr-name{font-size:clamp(18px,5vw,26px)}
   .portfolio-grid{grid-template-columns:1fr}
   .blog-grid{grid-template-columns:1fr}
   .about-flex,.why-flex{flex-direction:column;gap:24px}
@@ -336,6 +377,8 @@ footer{background:#050408;border-top:1px solid rgba(201,168,48,.2);padding:56px 
 </style>
 </head>
 <body>
+<div class="cur-dot" aria-hidden="true"></div>
+<div class="cur-ring" aria-hidden="true"></div>
 
 <!-- NAV -->
 <header>
@@ -378,7 +421,7 @@ footer{background:#050408;border-top:1px solid rgba(201,168,48,.2);padding:56px 
 <section id="home">
   <div class="hero-inner">
     <div class="hero-badge"><div class="hero-diamond"></div><span>Licensed &amp; Insured General Contractor</span><div class="hero-diamond"></div></div>
-    <h1>Reliable<br><em>Solutions.</em></h1>
+    <h1><span class="h1-outline">Built</span><em>Different.</em></h1>
     <div class="hero-rule"></div>
     <p class="hero-sub">Nationwide Property Repair, Maintenance and Full Renovations for Short-Term Rentals</p>
     <p class="hero-loc">Coordinated from Meridian, Idaho — Servicing all 50 States, Hawaii &amp; U.S. Virgin Islands</p>
@@ -386,17 +429,21 @@ footer{background:#050408;border-top:1px solid rgba(201,168,48,.2);padding:56px 
       <button class="btn-gold" onclick="go('contact')">Get a Free Quote</button>
       <button class="btn-ghost" onclick="go('services')">View Services</button>
     </div>
-    <div class="stats">
-      <div class="stat"><div class="stat-n" id="sn-props">500+</div><div class="stat-l">Properties Served</div></div>
-      <div class="stat"><div class="stat-n" id="sn-states">All 50</div><div class="stat-l">States Covered</div></div>
-      <div class="stat"><div class="stat-n" id="sn-hours">24/7</div><div class="stat-l">Emergency</div></div>
-      <div class="stat"><div class="stat-n" id="sn-licensed">100%</div><div class="stat-l">Licensed</div></div>
-    </div>
   </div>
   <button class="scroll-indicator" onclick="go('services')" aria-label="Scroll to services">
     <div class="scroll-line"><div class="scroll-dot"></div></div>
     <span>Scroll</span>
   </button>
+</section>
+
+<!-- NUMBERS -->
+<section id="numbers">
+  <div class="numbers-grid">
+    <div class="num-item"><span class="num-n" id="sn-props">500+</span><span class="num-l">Properties Served</span></div>
+    <div class="num-item"><span class="num-n" id="sn-states">50</span><span class="num-l">States Covered</span></div>
+    <div class="num-item"><span class="num-n" id="sn-hours">24/7</span><span class="num-l">Emergency Response</span></div>
+    <div class="num-item"><span class="num-n" id="sn-licensed">100%</span><span class="num-l">Licensed &amp; Insured</span></div>
+  </div>
 </section>
 
 <!-- TRUST STRIP -->
@@ -424,20 +471,22 @@ footer{background:#050408;border-top:1px solid rgba(201,168,48,.2);padding:56px 
 <!-- SERVICES -->
 <section id="services">
   <div style="max-width:1240px;margin:0 auto">
-    <div style="margin-bottom:48px;max-width:580px" class="reveal">
-      <div class="sec-label"><div class="sec-label-line"></div><span>What We Do</span></div>
-      <h2>Full-Spectrum STR Property Services</h2>
-      <p style="font-size:14px;color:var(--g1);line-height:1.8">From emergency repairs to full property setups — the team that keeps short-term rentals running, earning, and impressing guests every day.</p>
+    <div class="services-hd reveal">
+      <div>
+        <div class="sec-label"><div class="sec-label-line"></div><span>What We Do</span></div>
+        <h2>Full-Spectrum<br>STR Property Services</h2>
+      </div>
+      <p class="services-hd-sub">From emergency repairs to full property setups — the team that keeps short-term rentals running, earning, and impressing guests every single day.</p>
     </div>
-    <div class="services-grid">
-      <div class="service-card"><div class="service-bar"></div><h3>Damage Repairs</h3><p>From minor fixes to major restoration — we efficiently handle damage repairs to get your property back to five-star condition fast.</p><button class="service-link" onclick="go('contact')">Get in touch →</button></div>
-      <div class="service-card"><div class="service-bar"></div><h3>Routine Maintenance</h3><p>Tailored maintenance plans that keep every system running smoothly so your guests never encounter an avoidable issue.</p><button class="service-link" onclick="go('contact')">Get in touch →</button></div>
-      <div class="service-card"><div class="service-bar"></div><h3>Furniture Replacement</h3><p>Stylish, guest-ready furniture replacement that enhances the experience and keeps your listing competitive in the market.</p><button class="service-link" onclick="go('contact')">Get in touch →</button></div>
-      <div class="service-card"><div class="service-bar"></div><h3>Handyman Services</h3><p>No job too small. Our handyman crews handle the everyday fixes and touch-ups that keep your property guest-ready at all times.</p><button class="service-link" onclick="go('contact')">Get in touch →</button></div>
-      <div class="service-card"><div class="service-bar"></div><h3>Emergency Services</h3><p>Around-the-clock emergency response. We mobilize fast so a crisis never becomes a cancellation.</p><button class="service-link" onclick="go('contact')">Get in touch →</button></div>
-      <div class="service-card"><div class="service-bar"></div><h3>Cleaning Services</h3><p>Thorough, detail-oriented cleaning that ensures every guest walks into a spotless, welcoming space.</p><button class="service-link" onclick="go('contact')">Get in touch →</button></div>
-      <div class="service-card"><div class="service-bar"></div><h3>Full Property Design &amp; Setup</h3><p>From blank canvas to fully furnished and operational — we design and set up STR properties ready to list and start earning.</p><button class="service-link" onclick="go('contact')">Get in touch →</button></div>
-      <div class="service-card"><div class="service-bar"></div><h3>Renovation &amp; Remodeling</h3><p>Full-scope renovations by licensed general contractors. We modernize properties to maximize long-term value and nightly rates.</p><button class="service-link" onclick="go('contact')">Get in touch →</button></div>
+    <div class="service-rows">
+      <div class="service-row" onclick="go('contact')"><span class="sr-num">01</span><span class="sr-name">Damage Repairs</span><span class="sr-desc">From minor fixes to major restoration — back to five-star condition, fast.</span><span class="sr-arrow">↗</span></div>
+      <div class="service-row" onclick="go('contact')"><span class="sr-num">02</span><span class="sr-name">Routine Maintenance</span><span class="sr-desc">Tailored plans that keep every system running so guests never hit an avoidable issue.</span><span class="sr-arrow">↗</span></div>
+      <div class="service-row" onclick="go('contact')"><span class="sr-num">03</span><span class="sr-name">Furniture Replacement</span><span class="sr-desc">Stylish, guest-ready furniture that keeps your listing competitive in the market.</span><span class="sr-arrow">↗</span></div>
+      <div class="service-row" onclick="go('contact')"><span class="sr-num">04</span><span class="sr-name">Handyman Services</span><span class="sr-desc">No job too small — everyday fixes and touch-ups that keep properties guest-ready at all times.</span><span class="sr-arrow">↗</span></div>
+      <div class="service-row" onclick="go('contact')"><span class="sr-num">05</span><span class="sr-name">Emergency Response</span><span class="sr-desc">Around-the-clock mobilization — a crisis should never become a cancellation.</span><span class="sr-arrow">↗</span></div>
+      <div class="service-row" onclick="go('contact')"><span class="sr-num">06</span><span class="sr-name">Cleaning Services</span><span class="sr-desc">Detail-oriented cleans ensuring every guest walks into a spotless, welcoming space.</span><span class="sr-arrow">↗</span></div>
+      <div class="service-row" onclick="go('contact')"><span class="sr-num">07</span><span class="sr-name">Full Property Design &amp; Setup</span><span class="sr-desc">Blank canvas to fully furnished and operational — ready to list and start earning.</span><span class="sr-arrow">↗</span></div>
+      <div class="service-row" onclick="go('contact')"><span class="sr-num">08</span><span class="sr-name">Renovation &amp; Remodeling</span><span class="sr-desc">Licensed GC full-scope renovations — modernize to maximize value and nightly rates.</span><span class="sr-arrow">↗</span></div>
     </div>
   </div>
 </section>
@@ -652,7 +701,11 @@ footer{background:#050408;border-top:1px solid rgba(201,168,48,.2);padding:56px 
 <!-- FOOTER -->
 <footer>
   <div class="footer-inner">
-    <div class="footer-grid">
+    <div class="footer-brand-statement">
+      <span class="fbs-line fbs-outline">We Build</span>
+      <span class="fbs-line fbs-solid">What Others Won't.</span>
+    </div>
+    <div class="footer-grid" style="margin-top:48px">
       <div class="footer-brand">
         <div class="logo">
           <svg width="34" height="40" viewBox="0 0 44 52" fill="none" aria-hidden="true">
@@ -825,12 +878,12 @@ window.addEventListener('scroll',function(){
 
 /* Stats counter */
 (function(){
-  var statsEl=document.querySelector('.stats');
+  var statsEl=document.querySelector('#numbers');
   if(!statsEl||!window.IntersectionObserver)return;
   var done=false;
   var targets=[
     {id:'sn-props',val:500,suffix:'+'},
-    {id:'sn-states',val:50,pre:'All '},
+    {id:'sn-states',val:50,suffix:''},
     {id:'sn-hours',val:24,suffix:'/7'},
     {id:'sn-licensed',val:100,suffix:'%'}
   ];
@@ -903,6 +956,29 @@ document.addEventListener('keydown',function(e){
 
 /* Back to top */
 function scrollToTop(){window.scrollTo({top:0,behavior:'smooth'});}
+
+/* Custom cursor */
+(function(){
+  if(!window.matchMedia('(pointer:fine)').matches)return;
+  var dot=document.querySelector('.cur-dot');
+  var ring=document.querySelector('.cur-ring');
+  if(!dot||!ring)return;
+  var mx=window.innerWidth/2,my=window.innerHeight/2,rx=mx,ry=my;
+  document.addEventListener('mousemove',function(e){
+    mx=e.clientX;my=e.clientY;
+    dot.style.left=mx+'px';dot.style.top=my+'px';
+  },{passive:true});
+  (function tick(){
+    rx+=(mx-rx)*.11;ry+=(my-ry)*.11;
+    ring.style.left=Math.round(rx*10)/10+'px';
+    ring.style.top=Math.round(ry*10)/10+'px';
+    requestAnimationFrame(tick);
+  })();
+  document.querySelectorAll('a,button,.photo-slot').forEach(function(el){
+    el.addEventListener('mouseenter',function(){ring.classList.add('hovering');});
+    el.addEventListener('mouseleave',function(){ring.classList.remove('hovering');});
+  });
+})();
 </script>
 
 <!-- LIGHTBOX -->
