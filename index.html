@@ -278,6 +278,24 @@ footer{background:#050408;border-top:1px solid rgba(201,168,48,.2);padding:56px 
 .m-item{font-family:'DM Sans',sans-serif;font-size:10px;letter-spacing:2px;color:var(--g2);text-transform:uppercase;padding:0 24px}
 .m-sep{color:var(--gold);font-size:8px;opacity:.6;padding:0 2px}
 
+/* ── LIGHTBOX ── */
+#lightbox{display:none;position:fixed;inset:0;background:rgba(5,4,8,.97);z-index:3000;align-items:center;justify-content:center;gap:12px;padding:0 12px}
+#lightbox.open{display:flex}
+.lb-img-wrap{display:flex;align-items:center;justify-content:center;max-width:min(88vw,1100px);max-height:86vh}
+#lightbox-img{max-width:100%;max-height:86vh;object-fit:contain;display:block}
+.lb-close{position:fixed;top:14px;right:18px;background:none;border:none;color:rgba(240,237,231,.55);font-size:32px;cursor:pointer;line-height:1;padding:8px;transition:color .2s;z-index:1}
+.lb-close:hover{color:var(--gold)}
+.lb-btn{background:none;border:.5px solid rgba(240,237,231,.12);color:rgba(240,237,231,.55);font-size:24px;cursor:pointer;padding:14px 16px;line-height:1;transition:all .2s;flex-shrink:0}
+.lb-btn:hover{color:var(--gold);border-color:var(--gold)}
+.lb-counter{position:fixed;bottom:16px;left:50%;transform:translateX(-50%);font-size:10px;color:rgba(240,237,231,.25);letter-spacing:2.5px;font-family:'DM Sans',sans-serif}
+@media(max-width:639px){.lb-btn{padding:10px 12px;font-size:20px}}
+
+/* ── BACK TO TOP ── */
+#back-to-top{position:fixed;bottom:24px;right:24px;width:38px;height:38px;background:var(--bg-2);border:1px solid var(--border);cursor:pointer;display:flex;align-items:center;justify-content:center;opacity:0;transform:translateY(8px);transition:opacity .3s,transform .3s,border-color .25s;z-index:490;pointer-events:none}
+#back-to-top.visible{opacity:1;transform:translateY(0);pointer-events:auto}
+#back-to-top:hover{border-color:var(--gold)}
+@media(max-width:639px){#back-to-top{bottom:16px;right:16px}}
+
 /* ── SCROLL REVEAL ── */
 .reveal{opacity:0;transform:translateY(18px);transition:opacity .65s ease,transform .65s ease}
 .reveal.visible{opacity:1;transform:none}
@@ -785,6 +803,122 @@ async function submitForm(){
     else{err.style.display='block';btn.disabled=false;btn.textContent='Send Message →';}
   }catch(e){err.style.display='block';btn.disabled=false;btn.textContent='Send Message →';}
 }
+
+/* ── NEW ENHANCEMENTS ── */
+
+/* Header scroll */
+window.addEventListener('scroll',function(){
+  document.querySelector('header').classList.toggle('scrolled',window.scrollY>40);
+  var btt=document.getElementById('back-to-top');
+  if(btt)btt.classList.toggle('visible',window.scrollY>420);
+},{passive:true});
+
+/* Scroll reveal */
+(function(){
+  var els=document.querySelectorAll('.reveal');
+  if(!els.length||!window.IntersectionObserver)return;
+  var obs=new IntersectionObserver(function(entries){
+    entries.forEach(function(e){if(e.isIntersecting){e.target.classList.add('visible');obs.unobserve(e.target);}});
+  },{threshold:0.12});
+  els.forEach(function(el){obs.observe(el);});
+})();
+
+/* Stats counter */
+(function(){
+  var statsEl=document.querySelector('.stats');
+  if(!statsEl||!window.IntersectionObserver)return;
+  var done=false;
+  var targets=[
+    {id:'sn-props',val:500,suffix:'+'},
+    {id:'sn-states',val:50,pre:'All '},
+    {id:'sn-hours',val:24,suffix:'/7'},
+    {id:'sn-licensed',val:100,suffix:'%'}
+  ];
+  function run(){
+    if(done)return;done=true;
+    targets.forEach(function(t){
+      var el=document.getElementById(t.id);
+      if(!el)return;
+      var start=0,dur=1600,t0=null;
+      (function tick(ts){
+        if(!t0)t0=ts;
+        var p=Math.min((ts-t0)/dur,1);
+        var e=1-Math.pow(1-p,3);
+        el.textContent=(t.pre||'')+Math.round(e*t.val)+(t.suffix||'');
+        if(p<1)requestAnimationFrame(tick);
+      })(performance.now());
+    });
+  }
+  var obs=new IntersectionObserver(function(en){if(en[0].isIntersecting){run();obs.disconnect();}},{threshold:0.5});
+  obs.observe(statsEl);
+})();
+
+/* Portfolio lightbox */
+var _lbImgs=[],_lbIdx=0;
+(function(){
+  document.querySelectorAll('#portfolio .photo-slot').forEach(function(slot,i){
+    var img=slot.querySelector('img');
+    if(img)_lbImgs.push(img.src);
+    slot.addEventListener('click',function(){openLb(i);});
+    slot.setAttribute('role','button');
+    slot.setAttribute('tabindex','0');
+    slot.addEventListener('keydown',function(e){if(e.key==='Enter'||e.key===' '){e.preventDefault();openLb(i);}});
+  });
+})();
+function openLb(i){
+  _lbIdx=i;
+  document.getElementById('lightbox-img').src=_lbImgs[i];
+  document.getElementById('lb-counter').textContent=(i+1)+' / '+_lbImgs.length;
+  document.getElementById('lightbox').classList.add('open');
+  document.body.style.overflow='hidden';
+}
+function closeLb(){document.getElementById('lightbox').classList.remove('open');document.body.style.overflow='';}
+function lbNext(){_lbIdx=(_lbIdx+1)%_lbImgs.length;document.getElementById('lightbox-img').src=_lbImgs[_lbIdx];document.getElementById('lb-counter').textContent=(_lbIdx+1)+' / '+_lbImgs.length;}
+function lbPrev(){_lbIdx=(_lbIdx-1+_lbImgs.length)%_lbImgs.length;document.getElementById('lightbox-img').src=_lbImgs[_lbIdx];document.getElementById('lb-counter').textContent=(_lbIdx+1)+' / '+_lbImgs.length;}
+
+/* Touch swipe on lightbox */
+(function(){
+  var lb=document.getElementById('lightbox');
+  if(!lb)return;
+  var sx=0;
+  lb.addEventListener('touchstart',function(e){sx=e.touches[0].clientX;},{passive:true});
+  lb.addEventListener('touchend',function(e){var d=sx-e.changedTouches[0].clientX;if(Math.abs(d)>50){d>0?lbNext():lbPrev();}},{passive:true});
+  lb.addEventListener('click',function(e){if(e.target===lb)closeLb();});
+})();
+
+/* Keyboard nav */
+document.addEventListener('keydown',function(e){
+  var lb=document.getElementById('lightbox');
+  if(lb&&lb.classList.contains('open')){
+    if(e.key==='ArrowRight')lbNext();
+    else if(e.key==='ArrowLeft')lbPrev();
+    else if(e.key==='Escape')closeLb();
+    return;
+  }
+  if(e.key==='Escape'){
+    ['blog1','blog2','blog3'].forEach(function(id){var el=document.getElementById(id);if(el)el.classList.remove('open');});
+    document.body.style.overflow='';
+  }
+});
+
+/* Back to top */
+function scrollToTop(){window.scrollTo({top:0,behavior:'smooth'});}
 </script>
+
+<!-- LIGHTBOX -->
+<div id="lightbox" role="dialog" aria-modal="true" aria-label="Portfolio image viewer">
+  <button class="lb-close" onclick="closeLb()" aria-label="Close">×</button>
+  <button class="lb-btn" onclick="lbPrev()" aria-label="Previous image">&#8249;</button>
+  <div class="lb-img-wrap"><img id="lightbox-img" src="" alt="Jenco Construction portfolio project"/></div>
+  <button class="lb-btn" onclick="lbNext()" aria-label="Next image">&#8250;</button>
+  <div class="lb-counter" id="lb-counter" aria-live="polite"></div>
+</div>
+
+<!-- BACK TO TOP -->
+<button id="back-to-top" onclick="scrollToTop()" aria-label="Back to top">
+  <svg width="14" height="14" viewBox="0 0 14 14" fill="none" aria-hidden="true">
+    <path d="M7 11V3M3 7l4-4 4 4" stroke="#C9A830" stroke-width="1.5" stroke-linecap="square"/>
+  </svg>
+</button>
 </body>
 </html>
